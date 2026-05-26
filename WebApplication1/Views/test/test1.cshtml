@@ -1,0 +1,368 @@
+﻿<head>
+  
+
+    <style>
+        .question-card {
+            border-left: 4px solid var(--bs-primary);
+            transition: all 0.3s;
+        }
+
+        .text-input {
+            width: 100%;
+            height: 80px;
+            text-align: center;
+            font-size: 2.5rem;
+            border: 3px solid #dee2e6;
+            border-radius: 15px;
+            margin: 20px 0;
+            transition: all 0.3s;
+            direction: rtl;
+            unicode-bidi: bidi-override;
+        }
+
+            .text-input:focus {
+                border-color: var(--bs-primary);
+                box-shadow: 0 0 0 0.3rem rgba(13, 110, 253, 0.25);
+                outline: none;
+            }
+
+            .text-input.correct {
+                border-color: var(--bs-success);
+                background-color: rgba(25, 135, 84, 0.1);
+            }
+
+            .text-input.incorrect {
+                border-color: var(--bs-danger);
+                background-color: rgba(220, 53, 69, 0.1);
+            }
+
+        .feedback-correct {
+            border-left: 4px solid var(--bs-success);
+        }
+
+        .feedback-incorrect {
+            border-left: 4px solid var(--bs-danger);
+        }
+
+        .arabic-text {
+            font-size: 2rem;
+            font-weight: bold;
+            direction: rtl;
+            unicode-bidi: bidi-override;
+        }
+
+        .instruction-text {
+            font-size: 1.5rem;
+            color: var(--bs-primary);
+            margin: 20px 0;
+        }
+
+        /* Arabic Keyboard Styles */
+        .arabic-keyboard {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .key {
+            background: #ffffff;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 3px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.5rem;
+            font-weight: bold;
+            min-width: 50px;
+            text-align: center;
+        }
+
+            .key:hover {
+                background: var(--bs-primary);
+                color: white;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+
+            .key.space {
+                min-width: 200px;
+                background: #e9ecef;
+            }
+
+                .key.space:hover {
+                    background: var(--bs-secondary);
+                }
+
+            .key.backspace {
+                background: #dc3545;
+                color: white;
+                min-width: 80px;
+            }
+
+                .key.backspace:hover {
+                    background: #c82333;
+                }
+
+            .key.clear {
+                background: #ffc107;
+                color: #212529;
+                min-width: 80px;
+            }
+
+                .key.clear:hover {
+                    background: #e0a800;
+                }
+    </style>
+</head>
+
+<body>
+
+    <!-- Question Content -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 wow fadeIn" data-wow-delay="0.3s">
+
+                    <div class="col-12 mb-2">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                                <li class="breadcrumb-item"><a href="levels.html">Levels</a></li>
+                                <li class="breadcrumb-item"><a href="lesson.html">Lesson 3</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Question 1</li>
+                            </ol>
+                        </nav>
+
+                    </div>
+
+                    <!-- Lesson Progress -->
+                    <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">تقدمك في الدرس</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>الأسئلة المكتملة:</span>
+                                <span>0/5</span>
+                            </div>
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 0%;"></div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>النقاط الحالية:</span>
+                                <span>0 نقطة</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Question Card -->
+                    <div class="question-card card border-primary mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">اكتب الكلمة التالية</h5>
+                            <span class="badge bg-white text-primary">5 points</span>
+                        </div>
+                        <div class="card-body">
+                            <h4 class="mb-4 text-center">اكتب الكلمة التالية باستخدام لوحة مفاتيحك أو الكيبورد أدناه:</h4>
+
+                            <!-- Word to write -->
+                            <div class="text-center mb-4">
+                                <div class="instruction-text">اكتب هذه الكلمة:</div>
+                                <div class="arabic-text" style="font-size: 3rem; color: var(--bs-primary);">مدرسة</div>
+                                <small class="text-muted">(مدرسة - School)</small>
+                            </div>
+
+                            <!-- Text Input -->
+                            <div class="text-center">
+                                <input type="text" id="textInput" class="text-input" data-answer="مدرسة" placeholder="اكتب هنا من الكيبورد أو استخدم الكيبورد أدناه...">
+                            </div>
+
+                            <!-- Arabic Keyboard -->
+                            <div class="arabic-keyboard">
+                                <div class="text-center mb-3">
+                                    <h5>لوحة المفاتيح العربية</h5>
+                                    <small class="text-muted">يمكنك أيضاً الكتابة مباشرة من لوحة مفاتيح جهازك</small>
+                                </div>
+
+                                <!-- Row 1 -->
+                                <div class="keyboard-row">
+                                    <div class="key" onclick="addLetter('ض')">ض</div>
+                                    <div class="key" onclick="addLetter('ص')">ص</div>
+                                    <div class="key" onclick="addLetter('ث')">ث</div>
+                                    <div class="key" onclick="addLetter('ق')">ق</div>
+                                    <div class="key" onclick="addLetter('ف')">ف</div>
+                                    <div class="key" onclick="addLetter('غ')">غ</div>
+                                    <div class="key" onclick="addLetter('ع')">ع</div>
+                                    <div class="key" onclick="addLetter('ه')">ه</div>
+                                    <div class="key" onclick="addLetter('خ')">خ</div>
+                                    <div class="key" onclick="addLetter('ح')">ح</div>
+                                    <div class="key" onclick="addLetter('ج')">ج</div>
+                                </div>
+
+                                <!-- Row 2 -->
+                                <div class="keyboard-row">
+                                    <div class="key" onclick="addLetter('ش')">ش</div>
+                                    <div class="key" onclick="addLetter('س')">س</div>
+                                    <div class="key" onclick="addLetter('ي')">ي</div>
+                                    <div class="key" onclick="addLetter('ب')">ب</div>
+                                    <div class="key" onclick="addLetter('ل')">ل</div>
+                                    <div class="key" onclick="addLetter('ا')">ا</div>
+                                    <div class="key" onclick="addLetter('ت')">ت</div>
+                                    <div class="key" onclick="addLetter('ن')">ن</div>
+                                    <div class="key" onclick="addLetter('م')">م</div>
+                                    <div class="key" onclick="addLetter('ك')">ك</div>
+                                </div>
+
+                                <!-- Row 3 -->
+                                <div class="keyboard-row">
+                                    <div class="key" onclick="addLetter('ظ')">ظ</div>
+                                    <div class="key" onclick="addLetter('ط')">ط</div>
+                                    <div class="key" onclick="addLetter('ذ')">ذ</div>
+                                    <div class="key" onclick="addLetter('د')">د</div>
+                                    <div class="key" onclick="addLetter('ز')">ز</div>
+                                    <div class="key" onclick="addLetter('ر')">ر</div>
+                                    <div class="key" onclick="addLetter('و')">و</div>
+                                    <div class="key" onclick="addLetter('ة')">ة</div>
+                                </div>
+
+                                <!-- Row 4 - Control keys -->
+                                <div class="keyboard-row mt-3">
+                                    <div class="key space" onclick="addLetter(' ')">مسافة</div>
+                                    <div class="key backspace" onclick="backspace()">
+                                        <i class="fas fa-backspace"></i> مسح
+                                    </div>
+                                    <div class="key clear" onclick="clearText()">
+                                        <i class="fas fa-trash"></i> مسح الكل
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Feedback (initially hidden) -->
+                            <div id="feedback" class="d-none mt-4">
+                                <div class="alert feedback-correct alert-success d-flex align-items-center">
+                                    <i class="fas fa-check-circle fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="alert-heading">ممتاز!</h5>
+                                        <p class="mb-0">لقد كتبت الكلمة بشكل صحيح.</p>
+                                    </div>
+                                </div>
+                                <div class="alert feedback-incorrect alert-warning d-flex align-items-center">
+                                    <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="alert-heading">تحقق من إجابتك</h5>
+                                        <p class="mb-0">الكلمة غير صحيحة. حاول مرة أخرى.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="d-flex justify-content-between pt-4">
+                                <button class="btn btn-outline-primary" disabled>
+                                    <i class="fas fa-arrow-left me-2"></i> السابق
+                                </button>
+                                <button id="submitBtn" class="btn btn-primary" onclick="submitAnswer()">
+                                    تحقق من الإجابة
+                                </button>
+                                <button id="nextBtn" class="btn btn-primary d-none" onclick="nextQuestion()">
+                                    السؤال التالي <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const textInput = document.getElementById('textInput');
+
+        function addLetter(letter) {
+            const currentText = textInput.value;
+            textInput.value = currentText + letter;
+            textInput.classList.remove('correct', 'incorrect');
+        }
+
+        function backspace() {
+            const currentText = textInput.value;
+            textInput.value = currentText.slice(0, -1);
+            textInput.classList.remove('correct', 'incorrect');
+        }
+
+        function clearText() {
+            textInput.value = '';
+            textInput.classList.remove('correct', 'incorrect');
+        }
+
+        function submitAnswer() {
+            const userAnswer = textInput.value.trim();
+            const correctAnswer = textInput.getAttribute('data-answer');
+
+            const feedback = document.getElementById('feedback');
+            feedback.classList.remove('d-none');
+
+            if (userAnswer === correctAnswer) {
+                textInput.classList.add('correct');
+                textInput.classList.remove('incorrect');
+                feedback.querySelector('.feedback-correct').classList.remove('d-none');
+                feedback.querySelector('.feedback-incorrect').classList.add('d-none');
+            } else {
+                textInput.classList.add('incorrect');
+                textInput.classList.remove('correct');
+                feedback.querySelector('.feedback-correct').classList.add('d-none');
+                feedback.querySelector('.feedback-incorrect').classList.remove('d-none');
+            }
+
+            // Disable input and keyboard after submission
+            textInput.disabled = true;
+            document.querySelectorAll('.key').forEach(key => {
+                key.onclick = null;
+                key.style.cursor = 'default';
+                key.style.opacity = '0.6';
+            });
+
+            // Switch buttons
+            document.getElementById('submitBtn').classList.add('d-none');
+            document.getElementById('nextBtn').classList.remove('d-none');
+        }
+
+        function nextQuestion() {
+            window.location.href = "question2.html";
+        }
+
+        // Allow regular keyboard input
+        textInput.addEventListener('input', function() {
+            this.classList.remove('correct', 'incorrect');
+        });
+
+        // Handle keyboard events
+        textInput.addEventListener('keydown', function(e) {
+            // Allow normal typing, backspace, delete, arrows, etc.
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                submitAnswer();
+            }
+        });
+
+        // Focus on input when clicking
+        textInput.addEventListener('click', function() {
+            this.focus();
+        });
+
+        // Auto focus on page load
+        window.addEventListener('load', function() {
+            textInput.focus();
+        });
+    </script>
+</body>

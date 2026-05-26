@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Text Content</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        .question-card {
+            border-left: 4px solid var(--bs-primary);
+            transition: all 0.3s;
+        }
+
+        .rich-text-display {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+            .rich-text-display h1,
+            .rich-text-display h2,
+            .rich-text-display h3,
+            .rich-text-display h4,
+            .rich-text-display h5,
+            .rich-text-display h6 {
+                color: var(--bs-primary);
+                margin-top: 2rem;
+                margin-bottom: 1rem;
+                font-weight: 600;
+            }
+
+                .rich-text-display h1:first-child,
+                .rich-text-display h2:first-child,
+                .rich-text-display h3:first-child,
+                .rich-text-display h4:first-child,
+                .rich-text-display h5:first-child,
+                .rich-text-display h6:first-child {
+                    margin-top: 0;
+                }
+
+            .rich-text-display p {
+                margin-bottom: 1.25rem;
+                text-align: justify;
+            }
+
+            .rich-text-display ul,
+            .rich-text-display ol {
+                margin-bottom: 1.5rem;
+                padding-left: 2.5rem;
+            }
+
+            .rich-text-display li {
+                margin-bottom: 0.75rem;
+                padding-left: 0.5rem;
+            }
+
+            .rich-text-display ul li::marker {
+                color: var(--bs-primary);
+            }
+
+            .rich-text-display ol li::marker {
+                color: var(--bs-primary);
+                font-weight: bold;
+            }
+
+            .rich-text-display strong {
+                font-weight: 700;
+                color: var(--bs-dark);
+            }
+
+            .rich-text-display em {
+                font-style: italic;
+                color: var(--bs-secondary);
+            }
+
+            .rich-text-display u {
+                text-decoration: underline;
+                text-decoration-color: var(--bs-primary);
+            }
+
+            .rich-text-display a {
+                color: var(--bs-primary);
+                text-decoration: none;
+                border-bottom: 1px solid var(--bs-primary);
+                transition: all 0.2s;
+            }
+
+                .rich-text-display a:hover {
+                    background-color: var(--bs-primary);
+                    color: white;
+                    padding: 2px 4px;
+                    border-radius: 3px;
+                }
+
+            .rich-text-display blockquote {
+                border-left: 4px solid var(--bs-primary);
+                background-color: rgba(13, 110, 253, 0.1);
+                padding: 1rem 1.5rem;
+                margin: 1.5rem 0;
+                font-style: italic;
+            }
+
+        .content-metadata {
+            background-color: rgba(13, 110, 253, 0.1);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(13, 110, 253, 0.2);
+        }
+
+        .reading-time {
+            color: var(--bs-secondary);
+            font-size: 0.9rem;
+        }
+
+        .feedback-correct {
+            border-left: 4px solid var(--bs-success);
+        }
+
+        .feedback-incorrect {
+            border-left: 4px solid var(--bs-danger);
+        }
+
+        /* Typography improvements for better readability */
+        .rich-text-display {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+            .rich-text-display code {
+                background-color: #e9ecef;
+                padding: 2px 6px;
+                border-radius: 3px;
+                font-family: 'Courier New', monospace;
+                font-size: 0.9em;
+            }
+
+            .rich-text-display pre {
+                background-color: #f8f9fa;
+                border: 1px solid #dee2e6;
+                border-radius: 0.375rem;
+                padding: 1rem;
+                overflow-x: auto;
+                margin: 1rem 0;
+            }
+
+            .rich-text-display table {
+                width: 100%;
+                margin: 1.5rem 0;
+                border-collapse: collapse;
+            }
+
+                .rich-text-display table th,
+                .rich-text-display table td {
+                    border: 1px solid #dee2e6;
+                    padding: 0.75rem;
+                    text-align: left;
+                }
+
+                .rich-text-display table th {
+                    background-color: var(--bs-primary);
+                    color: white;
+                    font-weight: 600;
+                }
+
+                .rich-text-display table tr:nth-child(even) {
+                    background-color: #f8f9fa;
+                }
+    </style>
+</head>
+
+<body>
+    <!-- Question Content -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 wow fadeIn" data-wow-delay="0.3s">
+
+                    <div class="col-12 mb-2">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                                <li class="breadcrumb-item"><a href="levels.html">Levels</a></li>
+                                <li class="breadcrumb-item"><a href="lesson.html">Lesson 3</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Reading Material</li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <!-- Lesson Progress -->
+                    <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Your Progress</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Content Completed:</span>
+                                <span>3/8</span>
+                            </div>
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 37.5%;"></div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Current Score:</span>
+                                <span>15 points</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Card -->
+                    <div class="question-card card border-primary mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Learning Material</h5>
+                            <span class="badge bg-white text-primary">
+                                <i class="fas fa-book me-1"></i> Reading
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <!-- Content Metadata -->
+                            <div class="content-metadata">
+                                <div class="row align-items-center">
+                                    <div class="col-md-8">
+                                        <h6 class="mb-1">Arabic Grammar Fundamentals</h6>
+                                        <p class="mb-0 reading-time">
+                                            <i class="fas fa-clock me-1"></i> Estimated reading time: 5 minutes
+                                        </p>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <span class="badge bg-primary">Intermediate</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rich Text Content Display -->
+                            <div class="rich-text-display" id="richTextContent">
+                                <!-- This will be populated with the saved rich text content -->
+                                <h2>Understanding Arabic Grammar</h2>
+                                <p>Arabic grammar is one of the most <strong>systematic and logical</strong> grammatical systems in the world. Learning it provides a solid foundation for understanding the language.</p>
+
+                                <h3>Key Components</h3>
+                                <p>The main elements of Arabic grammar include:</p>
+                                <ol>
+                                    <li><strong>Noun (اسم)</strong> - Names of people, places, things, and concepts</li>
+                                    <li><strong>Verb (فعل)</strong> - Action words that express what is happening</li>
+                                    <li><strong>Particle (حرف)</strong> - Words that show relationships between other words</li>
+                                </ol>
+
+                                <h3>Importance for Learners</h3>
+                                <p>Understanding Arabic grammar is essential because it:</p>
+                                <ul>
+                                    <li>Helps you construct <em>meaningful sentences</em></li>
+                                    <li>Enables proper <span style="color: rgb(230, 126, 34);">pronunciation and reading</span></li>
+                                    <li>Provides insight into <u>cultural context</u></li>
+                                    <li>Forms the basis for advanced language skills</li>
+                                </ul>
+
+                                <blockquote>
+                                    "Grammar is the foundation upon which all language skills are built. Master the grammar, and you master the language."
+                                </blockquote>
+
+                                <h3>Study Tips</h3>
+                                <p>To effectively learn Arabic grammar:</p>
+                                <ul>
+                                    <li>Practice regularly with <strong>real examples</strong></li>
+                                    <li>Focus on understanding <em>patterns</em> rather than memorizing rules</li>
+                                    <li>Apply grammar rules in speaking and writing exercises</li>
+                                </ul>
+
+                                <p>Remember, consistent practice and application are key to mastering Arabic grammar!</p>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex justify-content-between pt-3 border-top">
+                                <button class="btn btn-outline-primary" onclick="previousContent()">
+                                    <i class="fas fa-arrow-left me-2"></i> Previous
+                                </button>
+                                <div>
+                                    <button class="btn btn-outline-secondary me-2" onclick="bookmarkContent()">
+                                        <i class="fas fa-bookmark me-1"></i> Bookmark
+                                    </button>
+                                    <button class="btn btn-primary" onclick="markAsRead()">
+                                        <i class="fas fa-check me-1"></i> Mark as Read
+                                    </button>
+                                </div>
+                                <button class="btn btn-primary" onclick="nextContent()">
+                                    Next <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let contentRead = false;
+
+        // Function to load rich text content from server
+        function loadRichTextContent(htmlContent) {
+            document.getElementById('richTextContent').innerHTML = htmlContent;
+            calculateReadingTime();
+        }
+
+        // Calculate estimated reading time
+        function calculateReadingTime() {
+            const content = document.getElementById('richTextContent');
+            const text = content.textContent || content.innerText;
+            const wordsPerMinute = 200; // Average reading speed
+            const words = text.trim().split(/\s+/).length;
+            const readingTime = Math.ceil(words / wordsPerMinute);
+
+            const timeElement = document.querySelector('.reading-time');
+            if (timeElement) {
+                timeElement.innerHTML = `<i class="fas fa-clock me-1"></i> Estimated reading time: ${readingTime} minute${readingTime > 1 ? 's' : ''}`;
+            }
+        }
+
+        function markAsRead() {
+            contentRead = true;
+
+            // Visual feedback
+            const button = event.target;
+            button.innerHTML = '<i class="fas fa-check me-1"></i> Read!';
+            button.classList.remove('btn-primary');
+            button.classList.add('btn-success');
+            button.disabled = true;
+
+            // Update progress (you would typically send this to server)
+            console.log('Content marked as read');
+
+            // Optional: Show completion message
+            showCompletionMessage();
+        }
+
+        function bookmarkContent() {
+            const button = event.target;
+            if (button.classList.contains('btn-outline-secondary')) {
+                button.classList.remove('btn-outline-secondary');
+                button.classList.add('btn-warning');
+                button.innerHTML = '<i class="fas fa-bookmark me-1"></i> Bookmarked';
+            } else {
+                button.classList.remove('btn-warning');
+                button.classList.add('btn-outline-secondary');
+                button.innerHTML = '<i class="fas fa-bookmark me-1"></i> Bookmark';
+            }
+
+            console.log('Bookmark toggled');
+        }
+
+        function showCompletionMessage() {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success alert-dismissible fade show mt-3';
+            alertDiv.innerHTML = `
+                <i class="fas fa-check-circle me-2"></i>
+                <strong>Great!</strong> You've completed this reading material.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+
+            const cardBody = document.querySelector('.card-body');
+            cardBody.insertBefore(alertDiv, cardBody.lastElementChild);
+        }
+
+        function nextContent() {
+            window.location.href = "next-content.html";
+        }
+
+        function previousContent() {
+            window.location.href = "previous-content.html";
+        }
+
+        // Example usage - call this when the page loads with your server data
+        document.addEventListener('DOMContentLoaded', function() {
+            // This is where you would load the actual rich text content from your server
+            // loadRichTextContent('<h2>Your saved content here</h2><p>With all formatting...</p>');
+
+            // Calculate reading time for the current content
+            calculateReadingTime();
+        });
+    </script>
+</body>
+</html>

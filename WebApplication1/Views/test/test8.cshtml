@@ -1,0 +1,276 @@
+﻿
+<head>
+
+    <style>
+        
+        .trophy-container {
+            position: relative;
+            padding: 1rem 0;
+        }
+
+        .trophy-icon {
+            font-size: 5rem;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        @@keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            position: relative;
+            background: conic-gradient(from 0deg, var(--success) 0%, var(--success) var(--percentage, 0%), #e9ecef var(--percentage, 0%));
+            animation: rotateIn 1.5s ease-out;
+        }
+
+        @@keyframes rotateIn {
+            from {
+                transform: rotate(-180deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .score-inner {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+            .stat-item:hover {
+                transform: translateY(-5px);
+                border-color: var(--primary);
+            }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+     
+        .btn-custom {
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+            .btn-custom:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            }
+
+        .motivational-message {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #6c757d;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Question Content -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 wow fadeIn" data-wow-delay="0.3s">
+
+                    <div class="question-card card border-primary mb-4">
+
+                        <div class="card-header bg-primary text-white text-center py-4">
+                            <h2 class="mb-0">
+                                <i class="fas fa-graduation-cap me-3"></i>
+                                Lesson Completed!
+                            </h2>
+                            <p class="mb-0 mt-2 opacity-75">Arabic Greetings & Introductions</p>
+                        </div>
+
+                        <div class="card-body p-3">
+                            <!-- Trophy and Performance -->
+                            <div class="text-center trophy-container">
+                                <div class="trophy-icon text-warning excellent">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+
+                                <!-- Score Circle -->
+                                <div class="score-circle excellent" style="--percentage: 85%;">
+                                    <div class="score-inner">
+                                        <div class="h1 mb-0 text-primary fw-bold">85%</div>
+                                        <small class="text-muted">Score</small>
+                                    </div>
+                                </div>
+
+                             
+                            <!-- Detailed Stats -->
+                            <div class="row g-4 mb-4">
+                                <div class="col-md-4">
+                                    <div class="stat-item">
+                                        <div class="stat-icon text-success">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <h3 class="text-success mb-1">17</h3>
+                                        <p class="mb-0 text-muted">Correct</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-item">
+                                        <div class="stat-icon text-danger">
+                                            <i class="fas fa-times-circle"></i>
+                                        </div>
+                                        <h3 class="text-danger mb-1">3</h3>
+                                        <p class="mb-0 text-muted">Incorrect</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-item">
+                                        <div class="stat-icon text-primary">
+                                            <i class="fas fa-list-ol"></i>
+                                        </div>
+                                        <h3 class="text-primary mb-1">20</h3>
+                                        <p class="mb-0 text-muted">Total Questions</p>
+                                    </div>
+                                </div>
+                               
+                            </div>
+
+                            <!-- Motivational Message -->
+                            <div class="motivational-message text-center mb-4">
+                                <i class="fas fa-quote-left me-2"></i>
+                                Outstanding work! Your dedication to learning Arabic is truly impressive. You've mastered the basics of greetings and introductions with flying colors!
+                                <i class="fas fa-quote-right ms-2"></i>
+                            </div>
+
+                            <!-- Achievement Unlocked -->
+                            <div class="text-center mb-4">
+                                <div class="badge bg-gradient bg-primary fs-6 px-4 py-2">
+                                    <i class="fas fa-medal me-2"></i>
+                                    Achievement Unlocked: Arabic Conversation Starter
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <button class="btn btn-outline-primary btn-custom w-100">
+                                        <i class="fas fa-redo me-2"></i>
+                                        Retry Lesson
+                                    </button>
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-primary btn-custom w-100">
+                                        <i class="fas fa-arrow-right me-2"></i>
+                                        Next Lesson
+                                    </button>
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-outline-primary btn-custom w-100">
+                                        <i class="fas fa-home me-2"></i>
+                                        Back to Level
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+@* 
+    <script>
+        // Create confetti effect for excellent performance
+        function createConfetti() {
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4'];
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(confetti);
+
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Trigger confetti for excellent performance
+        document.addEventListener('DOMContentLoaded', function() {
+            const performance = 'excellent'; // This would come from your backend
+            if (performance === 'excellent') {
+                setTimeout(createConfetti, 500);
+            }
+        });
+
+        // Dynamic performance classification
+        function getPerformanceClass(percentage) {
+            if (percentage >= 90) return 'excellent';
+            if (percentage >= 80) return 'very-good';
+            if (percentage >= 70) return 'good';
+            if (percentage >= 60) return 'needs-improvement';
+            return 'poor';
+        }
+
+        function getPerformanceMessage(percentage) {
+            if (percentage >= 90) return "Outstanding work! Your dedication to learning Arabic is truly impressive. You've mastered this lesson with flying colors!";
+            if (percentage >= 80) return "Great job! You have a solid understanding of the material. Keep up the excellent work!";
+            if (percentage >= 70) return "Good effort! You're making steady progress. Review the areas you missed and you'll be even better!";
+            if (percentage >= 60) return "You're getting there! Focus on the topics you found challenging and practice more.";
+            return "Don't give up! Learning takes time and practice. Review the lesson materials and try again.";
+        }
+    </script>
+ *@
+</body>

@@ -1,0 +1,739 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Choices - Learning Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.7.20/sweetalert2.min.js"></script>
+
+    <style>
+        .question-card {
+            border-left: 4px solid var(--bs-primary);
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .audio-choice {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #dee2e6;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .audio-choice::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+                transition: left 0.5s;
+            }
+
+            .audio-choice:hover::before {
+                left: 100%;
+            }
+
+            .audio-choice:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+                border-color: var(--bs-primary);
+            }
+
+            .audio-choice.selected {
+                background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(13, 110, 253, 0.05) 100%);
+                border-color: var(--bs-primary);
+                transform: translateY(-2px);
+            }
+
+            .audio-choice.correct {
+                background: linear-gradient(135deg, rgba(25, 135, 84, 0.1) 0%, rgba(25, 135, 84, 0.05) 100%);
+                border-color: var(--bs-success);
+                animation: correctAnswer 0.6s ease-in-out;
+            }
+
+            .audio-choice.incorrect {
+                background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(220, 53, 69, 0.05) 100%);
+                border-color: var(--bs-danger);
+                animation: incorrectAnswer 0.6s ease-in-out;
+            }
+
+        @@keyframes correctAnswer {
+            0%, 100%
+
+        {
+            transform: translateY(-2px);
+        }
+
+        25% {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        75% {
+            transform: translateY(-3px);
+        }
+
+        }
+
+        @@keyframes incorrectAnswer {
+            0%, 100%
+
+        {
+            transform: translateY(-2px);
+        }
+
+        25% {
+            transform: translateX(-5px);
+        }
+
+        75% {
+            transform: translateX(5px);
+        }
+
+        }
+
+        .choice-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .choice-letter {
+            width: 40px;
+            height: 40px;
+            background: var(--bs-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .play-btn-small {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+            color: white;
+            border: none;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(13, 110, 253, 0.3);
+        }
+
+            .play-btn-small:hover {
+                transform: scale(1.1);
+                box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+            }
+
+            .play-btn-small.playing {
+                background: linear-gradient(135deg, var(--bs-danger) 0%, #c82333 100%);
+                animation: pulse 1.5s infinite;
+            }
+
+        @@keyframes pulse {
+            0%
+
+        {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+
+        }
+
+        .control-btn-small {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #6c757d;
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+
+            .control-btn-small:hover {
+                background: #495057;
+                transform: translateY(-1px);
+            }
+
+        .audio-wave {
+            margin-left: 15px;
+        }
+
+        .wave-bar {
+            display: inline-block;
+            width: 3px;
+            height: 15px;
+            background: var(--bs-primary);
+            margin: 0 1px;
+            border-radius: 1px;
+            animation: wave 1.5s infinite ease-in-out;
+        }
+
+            .wave-bar:nth-child(2) {
+                animation-delay: 0.1s;
+            }
+
+            .wave-bar:nth-child(3) {
+                animation-delay: 0.2s;
+            }
+
+            .wave-bar:nth-child(4) {
+                animation-delay: 0.3s;
+            }
+
+            .wave-bar:nth-child(5) {
+                animation-delay: 0.4s;
+            }
+
+        @@keyframes wave {
+            0%, 40%, 100%
+
+        {
+            transform: scaleY(0.4);
+        }
+
+        20% {
+            transform: scaleY(1);
+        }
+
+        }
+
+        .choice-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .playback-speed-small {
+            width: 60px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 4px;
+            background: white;
+            font-size: 0.8rem;
+        }
+
+            .playback-speed-small:focus {
+                outline: none;
+                border-color: var(--bs-primary);
+            }
+
+        .feedback-correct {
+            border-left: 4px solid var(--bs-success);
+        }
+
+        .feedback-incorrect {
+            border-left: 4px solid var(--bs-danger);
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 wow fadeIn" data-wow-delay="0.3s">
+
+                    <div class="col-12 mb-2">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                                <li class="breadcrumb-item"><a href="/level/beginner">Beginner Level</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Unit 1</li>
+                                <li class="breadcrumb-item active" aria-current="page">Lesson 3</li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <!-- Lesson Progress -->
+                    <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Your Progress</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Questions Completed:</span>
+                                <span>4/10</span>
+                            </div>
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 40%;"></div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Current Score:</span>
+                                <span>8 points</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="question-card card border-primary mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Audio Recognition</h5>
+                            <span class="badge bg-white text-primary">3 points</span>
+                        </div>
+
+                        <div class="card-body">
+                            <h4 class="mb-4">Listen and Choose</h4>
+
+                            <!-- Question Text -->
+                            <div class="question-text">
+                                <i class="fas fa-question-circle text-primary me-3"></i>
+                                Which audio says "School" in Arabic?
+                            </div>
+
+                            <!-- Audio Choices -->
+                            <div class="mb-4">
+                                <div class="row">
+                                    <!-- Choice A -->
+                                    <div class="col-md-6 mb-3">
+                                        <div class="audio-choice" onclick="selectChoice(this, 1)" data-choice="1">
+                                            <div class="choice-header">
+                                                <div class="choice-letter">A</div>
+                                                <div class="audio-controls">
+                                                    <button class="control-btn-small" onclick="event.stopPropagation(); skipBack(1)" title="Rewind 5 seconds">
+                                                        <i class="fas fa-backward"></i>
+                                                    </button>
+                                                    <button class="play-btn-small" onclick="event.stopPropagation(); togglePlay(1)" title="Play/Pause" id="playBtn1">
+                                                        <i class="fas fa-play"></i>
+                                                    </button>
+                                                    <button class="control-btn-small" onclick="event.stopPropagation(); skipForward(1)" title="Forward 5 seconds">
+                                                        <i class="fas fa-forward"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="audio-wave d-none" id="audioWave1">
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                            </div>
+
+                                            <div class="choice-info">
+                                                <div>
+                                                    <i class="fas fa-play-circle"></i>
+                                                    Play count: <span id="playCount1">0</span>
+                                                </div>
+                                                <select class="playback-speed-small" onchange="changeSpeed(1, this.value)">
+                                                    <option value="0.5">0.5x</option>
+                                                    <option value="0.75">0.75x</option>
+                                                    <option value="1" selected>1x</option>
+                                                    <option value="1.25">1.25x</option>
+                                                    <option value="1.5">1.5x</option>
+                                                </select>
+                                            </div>
+
+                                            <audio id="audioPlayer1" preload="auto">
+                                                <!-- This would be the actual audio file for choice 1 -->
+                                                <source src="audio/choice1.mp3" type="audio/mpeg">
+                                                <source src="audio/choice1.ogg" type="audio/ogg">
+                                                Your browser does not support audio playback.
+                                            </audio>
+                                        </div>
+                                    </div>
+
+                                    <!-- Choice B -->
+                                    <div class="col-md-6 mb-3">
+                                        <div class="audio-choice" onclick="selectChoice(this, 2)" data-choice="2">
+                                            <div class="choice-header">
+                                                <div class="choice-letter">B</div>
+                                                <div class="audio-controls">
+                                                    <button class="control-btn-small" onclick="event.stopPropagation(); skipBack(2)" title="Rewind 5 seconds">
+                                                        <i class="fas fa-backward"></i>
+                                                    </button>
+                                                    <button class="play-btn-small" onclick="event.stopPropagation(); togglePlay(2)" title="Play/Pause" id="playBtn2">
+                                                        <i class="fas fa-play"></i>
+                                                    </button>
+                                                    <button class="control-btn-small" onclick="event.stopPropagation(); skipForward(2)" title="Forward 5 seconds">
+                                                        <i class="fas fa-forward"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="audio-wave d-none" id="audioWave2">
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                            </div>
+
+                                            <div class="choice-info">
+                                                <div>
+                                                    <i class="fas fa-play-circle"></i>
+                                                    Play count: <span id="playCount2">0</span>
+                                                </div>
+                                                <select class="playback-speed-small" onchange="changeSpeed(2, this.value)">
+                                                    <option value="0.5">0.5x</option>
+                                                    <option value="0.75">0.75x</option>
+                                                    <option value="1" selected>1x</option>
+                                                    <option value="1.25">1.25x</option>
+                                                    <option value="1.5">1.5x</option>
+                                                </select>
+                                            </div>
+
+                                            <audio id="audioPlayer2" preload="auto">
+                                                <source src="audio/choice2.mp3" type="audio/mpeg">
+                                                <source src="audio/choice2.ogg" type="audio/ogg">
+                                                Your browser does not support audio playback.
+                                            </audio>
+                                        </div>
+                                    </div>
+
+                                    <!-- Choice C -->
+                                    <div class="col-md-6 mb-3">
+                                        <div class="audio-choice" onclick="selectChoice(this, 3)" data-choice="3">
+                                            <div class="choice-header">
+                                                <div class="choice-letter">C</div>
+                                                <div class="audio-controls">
+                                                    <button class="control-btn-small" onclick="event.stopPropagation(); skipBack(3)" title="Rewind 5 seconds">
+                                                        <i class="fas fa-backward"></i>
+                                                    </button>
+                                                    <button class="play-btn-small" onclick="event.stopPropagation(); togglePlay(3)" title="Play/Pause" id="playBtn3">
+                                                        <i class="fas fa-play"></i>
+                                                    </button>
+                                                    <button class="control-btn-small" onclick="event.stopPropagation(); skipForward(3)" title="Forward 5 seconds">
+                                                        <i class="fas fa-forward"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="audio-wave d-none" id="audioWave3">
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                            </div>
+
+                                            <div class="choice-info">
+                                                <div>
+                                                    <i class="fas fa-play-circle"></i>
+                                                    Play count: <span id="playCount3">0</span>
+                                                </div>
+                                                <select class="playback-speed-small" onchange="changeSpeed(3, this.value)">
+                                                    <option value="0.5">0.5x</option>
+                                                    <option value="0.75">0.75x</option>
+                                                    <option value="1" selected>1x</option>
+                                                    <option value="1.25">1.25x</option>
+                                                    <option value="1.5">1.5x</option>
+                                                </select>
+                                            </div>
+
+                                            <audio id="audioPlayer3" preload="auto">
+                                                <source src="audio/choice3.mp3" type="audio/mpeg">
+                                                <source src="audio/choice3.ogg" type="audio/ogg">
+                                                Your browser does not support audio playback.
+                                            </audio>
+                                        </div>
+                                    </div>
+
+                                    <!-- Choice D -->
+                                    <div class="col-md-6 mb-3">
+                                        <div class="audio-choice" onclick="selectChoice(this, 4)" data-choice="4">
+                                            <div class="choice-header">
+                                                <div class="choice-letter">D</div>
+                                                <div class="audio-controls">
+                                                    <button class="control-btn-small" onclick="event.stopPropagation(); skipBack(4)" title="Rewind 5 seconds">
+                                                        <i class="fas fa-backward"></i>
+                                                    </button>
+                                                    <button class="play-btn-small" onclick="event.stopPropagation(); togglePlay(4)" title="Play/Pause" id="playBtn4">
+                                                        <i class="fas fa-play"></i>
+                                                    </button>
+                                                    <button class="control-btn-small" onclick="event.stopPropagation(); skipForward(4)" title="Forward 5 seconds">
+                                                        <i class="fas fa-forward"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="audio-wave d-none" id="audioWave4">
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                                <span class="wave-bar"></span>
+                                            </div>
+
+                                            <div class="choice-info">
+                                                <div>
+                                                    <i class="fas fa-play-circle"></i>
+                                                    Play count: <span id="playCount4">0</span>
+                                                </div>
+                                                <select class="playback-speed-small" onchange="changeSpeed(4, this.value)">
+                                                    <option value="0.5">0.5x</option>
+                                                    <option value="0.75">0.75x</option>
+                                                    <option value="1" selected>1x</option>
+                                                    <option value="1.25">1.25x</option>
+                                                    <option value="1.5">1.5x</option>
+                                                </select>
+                                            </div>
+
+                                            <audio id="audioPlayer4" preload="auto">
+                                                <source src="audio/choice4.mp3" type="audio/mpeg">
+                                                <source src="audio/choice4.ogg" type="audio/ogg">
+                                                Your browser does not support audio playback.
+                                            </audio>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="d-flex justify-content-between pt-3">
+                                <button class="btn btn-outline-primary" onclick="previousQuestion()">
+                                    <i class="fas fa-arrow-left me-2"></i> Previous
+                                </button>
+                                <button id="submitBtn" class="btn btn-primary" onclick="submitAnswer()" disabled>
+                                    Submit Answer
+                                </button>
+                                <button id="nextBtn" class="btn btn-primary d-none" onclick="nextQuestion()">
+                                    Next Question <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Audio player functionality for multiple choices
+        const audioPlayers = {};
+        const playStates = {};
+        const playCounts = {};
+        let selectedChoice = null;
+        let selectedOption = null;
+
+        // Initialize audio players
+        for (let i = 1; i <= 4; i++) {
+            audioPlayers[i] = document.getElementById(`audioPlayer${i}`);
+            playStates[i] = false;
+            playCounts[i] = 0;
+        }
+
+        function togglePlay(choiceId) {
+            const audio = audioPlayers[choiceId];
+            const playBtn = document.getElementById(`playBtn${choiceId}`);
+            const audioWave = document.getElementById(`audioWave${choiceId}`);
+            const playCountSpan = document.getElementById(`playCount${choiceId}`);
+
+            // Stop all other audios
+            for (let i = 1; i <= 4; i++) {
+                if (i !== choiceId && playStates[i]) {
+                    audioPlayers[i].pause();
+                    document.getElementById(`playBtn${i}`).innerHTML = '<i class="fas fa-play"></i>';
+                    document.getElementById(`playBtn${i}`).classList.remove('playing');
+                    document.getElementById(`audioWave${i}`).classList.add('d-none');
+                    playStates[i] = false;
+                }
+            }
+
+            if (playStates[choiceId]) {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                playBtn.classList.remove('playing');
+                audioWave.classList.add('d-none');
+            } else {
+                // Simulate audio playback for demo
+                simulateAudioPlayback(choiceId);
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                playBtn.classList.add('playing');
+                audioWave.classList.remove('d-none');
+                playCounts[choiceId]++;
+                playCountSpan.textContent = playCounts[choiceId];
+            }
+            playStates[choiceId] = !playStates[choiceId];
+        }
+
+        function simulateAudioPlayback(choiceId) {
+            // Simulate different audio content for demo
+            const audioTexts = {
+                1: "مكتبة (Maktaba - Library)",
+                2: "مدرسة (Madrasa - School)", // This is the correct answer
+                3: "بيت (Bayt - House)",
+                4: "حديقة (Hadeeqa - Garden)"
+            };
+
+            console.log(`Playing choice ${choiceId}: ${audioTexts[choiceId]}`);
+
+            // Auto-stop after 2 seconds for demo
+            setTimeout(() => {
+                if (playStates[choiceId]) {
+                    const playBtn = document.getElementById(`playBtn${choiceId}`);
+                    const audioWave = document.getElementById(`audioWave${choiceId}`);
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    playBtn.classList.remove('playing');
+                    audioWave.classList.add('d-none');
+                    playStates[choiceId] = false;
+                }
+            }, 2000);
+        }
+
+        function skipBack(choiceId) {
+            const audio = audioPlayers[choiceId];
+            audio.currentTime = Math.max(0, audio.currentTime - 5);
+        }
+
+        function skipForward(choiceId) {
+            const audio = audioPlayers[choiceId];
+            audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+        }
+
+        function changeSpeed(choiceId, speed) {
+            const audio = audioPlayers[choiceId];
+            audio.playbackRate = parseFloat(speed);
+        }
+
+        function selectChoice(element, option) {
+            // Remove selection from all choices
+            document.querySelectorAll('.audio-choice').forEach(choice => {
+                choice.classList.remove('selected');
+            });
+
+            // Select clicked choice
+            element.classList.add('selected');
+            selectedChoice = element;
+            selectedOption = option;
+
+            // Enable submit button
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        function submitAnswer() {
+            if (!selectedChoice) return;
+
+            // Stop all audio playback
+            for (let i = 1; i <= 4; i++) {
+                if (playStates[i]) {
+                    audioPlayers[i].pause();
+                    document.getElementById(`playBtn${i}`).innerHTML = '<i class="fas fa-play"></i>';
+                    document.getElementById(`playBtn${i}`).classList.remove('playing');
+                    document.getElementById(`audioWave${i}`).classList.add('d-none');
+                    playStates[i] = false;
+                }
+            }
+
+            // Disable all choices
+            document.querySelectorAll('.audio-choice').forEach(choice => {
+                choice.onclick = null;
+                choice.style.cursor = 'default';
+            });
+
+            // For demo purposes, choice 2 (B) is the correct answer
+            const correctAnswer = 2;
+            const isCorrect = selectedOption === correctAnswer;
+
+            if (isCorrect) {
+                selectedChoice.classList.add('correct');
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Excellent!',
+                    text: 'Your answer is correct!',
+                    confirmButtonText: 'Continue'
+                });
+            } else {
+                selectedChoice.classList.add('incorrect');
+                // Highlight the correct answer
+                document.querySelector(`[data-choice="${correctAnswer}"]`).classList.add('correct');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Not quite right',
+                    text: 'The correct answer was choice B. Try to listen more carefully next time!',
+                    confirmButtonText: 'Got it'
+                });
+            }
+
+            // Switch buttons
+            document.getElementById('submitBtn').classList.add('d-none');
+            document.getElementById('nextBtn').classList.remove('d-none');
+        }
+
+        function previousQuestion() {
+            // Navigate to previous question
+            console.log('Navigate to previous question');
+        }
+
+        function nextQuestion() {
+            // Navigate to next question
+            console.log('Navigate to next question');
+        }
+
+        // Audio event listeners
+        for (let i = 1; i <= 4; i++) {
+            const audio = audioPlayers[i];
+
+            audio.addEventListener('ended', function() {
+                const playBtn = document.getElementById(`playBtn${i}`);
+                const audioWave = document.getElementById(`audioWave${i}`);
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                playBtn.classList.remove('playing');
+                audioWave.classList.add('d-none');
+                playStates[i] = false;
+            });
+
+            audio.addEventListener('error', function(e) {
+                console.log(`Audio ${i} error:`, e);
+                // For demo purposes, we'll simulate audio playback
+            });
+        }
+    </script>
+
+
+</body>
+
+
+</html>

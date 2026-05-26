@@ -1,0 +1,243 @@
+﻿
+<head>
+   
+    <style>
+        .question-card {
+            border-left: 4px solid var(--bs-primary);
+            transition: all 0.3s;
+        }
+
+        .answer-option {
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+            .answer-option:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .answer-option.selected {
+                background-color: rgba(13, 110, 253, 0.1);
+                border-color: var(--bs-primary);
+            }
+
+                .answer-option.selected::before {
+                    content: "";
+                    position: absolute;
+                    left: -4px;
+                    top: 0;
+                    bottom: 0;
+                    width: 4px;
+                    background-color: var(--bs-primary);
+                }
+
+            .answer-option.correct {
+                background-color: rgba(25, 135, 84, 0.1);
+                border-color: var(--bs-success);
+            }
+
+            .answer-option.incorrect {
+                background-color: rgba(220, 53, 69, 0.1);
+                border-color: var(--bs-danger);
+            }
+
+        .feedback-correct {
+            border-left: 4px solid var(--bs-success);
+        }
+
+        .feedback-incorrect {
+            border-left: 4px solid var(--bs-danger);
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: var(--bs-primary);
+            color: white;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+   
+    <!-- Question Content -->
+    <div class="container-fluid py-5">
+        <div class="container ">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 wow fadeIn" data-wow-delay="0.3s">
+
+                    <div class="col-12 mb-2">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                                <li class="breadcrumb-item"><a href="levels.html">Levels</a></li>
+                                <li class="breadcrumb-item"><a href="lesson.html">Lesson 3</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Question 1</li>
+                            </ol>
+                        </nav>
+
+                    </div>
+
+                    <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Your Progress</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Questions Completed:</span>
+                                <span>1/5</span>
+                            </div>
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 20%;"></div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Current Score:</span>
+                                <span>2 points</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Question Card -->
+                    <div class="question-card card border-primary mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Multiple Choice</h5>
+                            <span class="badge bg-white text-primary">3 points</span>
+                        </div>
+                        <div class="card-body">
+                            <h4 class="mb-4">What does the Arabic phrase "كيف حالك؟" mean in English?</h4>
+
+                            <!-- Answer Options -->
+                            <div class="mb-4">
+                                <div class="answer-option card p-3 mb-2 border" onclick="selectOption(this, 'A')">
+                                    <div class="d-flex align-items-center">
+                                        <span class="option-letter">A</span>
+                                        <h5 class="mb-0">What is your name?</h5>
+                                    </div>
+                                </div>
+                                <div class="answer-option card p-3 mb-2 border" onclick="selectOption(this, 'B')">
+                                    <div class="d-flex align-items-center">
+                                        <span class="option-letter">B</span>
+                                        <h5 class="mb-0">How are you?</h5>
+                                    </div>
+                                </div>
+                                <div class="answer-option card p-3 mb-2 border" onclick="selectOption(this, 'C')">
+                                    <div class="d-flex align-items-center">
+                                        <span class="option-letter">C</span>
+                                        <h5 class="mb-0">Where are you from?</h5>
+                                    </div>
+                                </div>
+                                <div class="answer-option card p-3 border" onclick="selectOption(this, 'D')">
+                                    <div class="d-flex align-items-center">
+                                        <span class="option-letter">D</span>
+                                        <h5 class="mb-0">What time is it?</h5>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Feedback (initially hidden) -->
+                            <div id="feedback" class="d-none">
+                                <div class="alert feedback-correct alert-success d-flex align-items-center">
+                                    <i class="fas fa-check-circle fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="alert-heading">Correct Answer!</h5>
+                                        <p class="mb-0">"كيف حالك؟" translates to "How are you?" in English. The correct option is B.</p>
+                                    </div>
+                                </div>
+                                <div class="alert feedback-incorrect alert-danger d-flex align-items-center">
+                                    <i class="fas fa-times-circle fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="alert-heading">Incorrect Answer</h5>
+                                        <p class="mb-0">The correct answer is B. "كيف حالك؟" means "How are you?" in English.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="d-flex justify-content-between pt-3">
+                                <button class="btn btn-outline-primary" onclick="previousQuestion()">
+                                    <i class="fas fa-arrow-left me-2"></i> Previous
+                                </button>
+                                <button id="submitBtn" class="btn btn-primary" onclick="submitAnswer()" disabled>
+                                    Submit Answer
+                                </button>
+                                <button id="nextBtn" class="btn btn-primary d-none" onclick="nextQuestion()">
+                                    Next Question <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (same as previous pages) -->
+
+    <script>
+        let selectedOption = null;
+        const correctAnswer = 'B'; // The correct option for this question
+
+        function selectOption(element, option) {
+            // Remove selection from all options
+            document.querySelectorAll('.answer-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Select clicked option
+            element.classList.add('selected');
+            selectedOption = option;
+
+            // Enable submit button
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        function submitAnswer() {
+            if (!selectedOption) return;
+
+            // Disable all options
+            document.querySelectorAll('.answer-option').forEach(opt => {
+                opt.onclick = null;
+                opt.style.cursor = 'default';
+            });
+
+            // Show feedback
+            const feedback = document.getElementById('feedback');
+            feedback.classList.remove('d-none');
+
+            if (selectedOption === correctAnswer) {
+                // Highlight correct answer
+                document.querySelector(`.answer-option[onclick*="${correctAnswer}"]`).classList.add('correct');
+                feedback.querySelector('.feedback-correct').classList.remove('d-none');
+                feedback.querySelector('.feedback-incorrect').classList.add('d-none');
+            } else {
+                // Highlight incorrect and correct answers
+                document.querySelector(`.answer-option[onclick*="${selectedOption}"]`).classList.add('incorrect');
+                document.querySelector(`.answer-option[onclick*="${correctAnswer}"]`).classList.add('correct');
+                feedback.querySelector('.feedback-correct').classList.add('d-none');
+                feedback.querySelector('.feedback-incorrect').classList.remove('d-none');
+            }
+
+            // Switch buttons
+            document.getElementById('submitBtn').classList.add('d-none');
+            document.getElementById('nextBtn').classList.remove('d-none');
+        }
+
+        function previousQuestion() {
+            // In a real implementation, this would load the previous question
+            alert('Loading previous question...');
+        }
+
+        function nextQuestion() {
+             window.location.href = "continue.html";
+        }
+    </script>
+</body>

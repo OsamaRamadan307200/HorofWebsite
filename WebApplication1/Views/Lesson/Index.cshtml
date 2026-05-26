@@ -1,0 +1,465 @@
+﻿ @model IEnumerable<WebApplication1.Models.Unit>
+@{
+    ViewData["Title"] = "Units Page";
+}
+<style>
+    .bg-solid-primary {
+        background: var(--bs-primary);
+    }
+
+    .progress-enhanced {
+        background-color: #e9ecef;
+        border-radius: 12px;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .progress-bar-custom {
+        background: var(--bs-primary);
+        border-radius: 12px;
+        position: relative;
+        overflow: hidden;
+        transition: width 0.6s ease;
+        animation: progressSlide 2s ease-in-out;
+    }
+
+        .progress-bar-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient( 45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 75%, transparent 75%, transparent );
+            background-size: 20px 20px;
+            animation: progressStripes 1s linear infinite;
+        }
+
+    @@keyframes progressSlide {
+        0%
+
+    {
+        width: 0% !important;
+    }
+
+    100% {
+        width: 25% !important;
+    }
+
+    }
+
+    @@keyframes progressStripes {
+        0%
+
+    {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 20px 0;
+    }
+
+    }
+
+    .progress-text {
+        position: absolute;
+        width: 100%;
+        text-align: center;
+        line-height: 24px;
+        color: white;
+        font-size: 12px;
+    }
+
+    .level-indicators {
+        margin-top: 1rem;
+    }
+
+        .level-indicators::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e9ecef;
+            z-index: 0;
+        }
+
+    .level-indicator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .level-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #e9ecef;
+        border: 3px solid white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .level-indicator.active .level-dot {
+        background: var(--bs-primary);
+        box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb), 0.2);
+    }
+
+    .level-label {
+        font-weight: 500;
+        color: #6c757d;
+        white-space: nowrap;
+    }
+
+    .level-indicator.active .level-label {
+        color: var(--bs-primary);
+        font-weight: 600;
+    }
+
+    .stat-item {
+        transition: transform 0.2s ease;
+    }
+
+        .stat-item:hover {
+            transform: translateY(-2px);
+        }
+
+    .stat-number {
+        font-size: 1.5rem;
+        line-height: 1;
+    }
+
+    .certificate-icon {
+        position: relative;
+    }
+
+    .certificate-shine {
+        animation: shine 2s infinite;
+    }
+
+    @@keyframes shine {
+        0%, 100%
+
+    {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    }
+
+    .continue-btn {
+        transition: all 0.3s ease;
+        border: none;
+        background: var(--bs-primary);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .continue-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .continue-btn:hover::before {
+            left: 100%;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(var(--bs-primary-rgb), 0.3);
+            background: var(--bs-primary);
+            filter: brightness(1.1);
+        }
+
+    .floating-shapes .shape {
+        position: absolute;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .shape-1 {
+        width: 20px;
+        height: 20px;
+        top: 10px;
+        right: 10px;
+        animation-delay: 0s;
+    }
+
+    .shape-2 {
+        width: 12px;
+        height: 12px;
+        top: 30px;
+        right: 40px;
+        animation-delay: 2s;
+    }
+
+    .shape-3 {
+        width: 16px;
+        height: 16px;
+        top: 50px;
+        right: 20px;
+        animation-delay: 4s;
+    }
+
+    @@keyframes float {
+        0%, 100%
+
+    {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    }
+
+    .progress-achievement-card {
+        border: 2px solid var(--bs-primary);
+        transition: all 0.3s ease;
+    }
+
+        .progress-achievement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+    .rounded-4 {
+        border-radius: 1rem;
+    }
+
+    @@media (max-width: 768px) {
+        .level-indicators
+
+    {
+        justify-content: space-around;
+    }
+
+    .level-label {
+        font-size: 0.7rem;
+    }
+
+    .continue-btn {
+        width: 100%;
+    }
+
+    }
+</style>
+<div class="container-fluid">
+    <div class="container py-5">
+        <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+            <h4 class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">Learning Journey</h4>
+            @if(ViewBag.LevelName != null ){
+
+                <h1 class="mb-5 display-3">@ViewBag.LevelName</h1>
+            }
+        </div>
+
+        <!-- Enhanced Progress & Achievement Card -->
+        <div class="row mb-5 wow fadeIn" data-wow-delay="0.3s">
+            <div class="col-12">
+                <div class="progress-achievement-card bg-white shadow-lg border border-primary rounded-4 overflow-hidden">
+                    <!-- Header Section with Primary Background -->
+                    <div class="card-header bg-solid-primary p-4 text-white position-relative">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h3 class="mb-2 fw-bold">Your Learning Journey</h3>
+                                <p class="mb-0 opacity-90">Keep up the great work! You're making excellent progress.</p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-graduation-cap fa-3x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Decorative Elements -->
+                        <div class="position-absolute top-0 end-0 p-3">
+                            <div class="floating-shapes">
+                                <div class="shape shape-1"></div>
+                                <div class="shape shape-2"></div>
+                                <div class="shape shape-3"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="card-body p-4">
+                        <div class="row g-4">
+                            <!-- Progress Section -->
+                            <div class="col-lg-7">
+                                <div class="progress-section">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="text-primary mb-0 fw-bold">Overall Progress</h5>
+                                        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fs-6 fw-bold">25% Complete</span>
+                                    </div>
+
+                                    <!-- Enhanced Progress Bar -->
+                                    <div class="position-relative mb-3">
+                                        <div class="progress progress-enhanced" style="height: 24px;">
+                                            <div class="progress-bar-custom"
+                                                 role="progressbar"
+                                                 style="width: 25%;"
+                                                 aria-valuenow="25"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100">
+                                                <span class="progress-text fw-bold">25%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Level Indicators -->
+                                    <div class="level-indicators d-flex justify-content-between position-relative mb-4">
+                                        <div class="level-indicator active">
+                                            <div class="level-dot"></div>
+                                            <small class="level-label">Beginner</small>
+                                        </div>
+                                        <div class="level-indicator">
+                                            <div class="level-dot"></div>
+                                            <small class="level-label">Intermediate</small>
+                                        </div>
+                                        <div class="level-indicator">
+                                            <div class="level-dot"></div>
+                                            <small class="level-label">Advanced</small>
+                                        </div>
+                                        <div class="level-indicator">
+                                            <div class="level-dot"></div>
+                                            <small class="level-label">Fluent</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Stats Row -->
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-4">
+                                            <div class="stat-item text-center p-2 bg-light rounded">
+                                                <div class="stat-number text-primary fw-bold">12</div>
+                                                <small class="text-muted">Lessons Completed</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="stat-item text-center p-2 bg-light rounded">
+                                                <div class="stat-number text-success fw-bold">8</div>
+                                                <small class="text-muted">Hours Studied</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="stat-item text-center p-2 bg-light rounded">
+                                                <div class="stat-number text-warning fw-bold">5</div>
+                                                <small class="text-muted">Day Streak</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Certificate & Action Section -->
+                            <div class="col-lg-5">
+                                <div class="certificate-section h-100 d-flex flex-column">
+                                    <div class="text-center mb-4">
+                                        <div class="certificate-icon mb-3">
+                                            <i class="fas fa-award text-primary fa-4x certificate-shine"></i>
+                                        </div>
+                                        <h4 class="text-dark mb-2 fw-bold">Arabic Proficiency Certificate</h4>
+                                        <p class="text-muted mb-3">Complete your journey to earn an official certificate</p>
+
+                                    </div>
+
+                                    <!-- Action Button -->
+                                    <div class="mt-auto text-center">
+                                        <a href="#" class="btn btn-primary btn-lg px-4 py-3 rounded-pill shadow-sm continue-btn">
+                                            <i class="fas fa-play me-2"></i>
+                                            Continue Learning
+                                            <i class="fas fa-arrow-right ms-2"></i>
+                                        </a>
+                                        <p class="mt-2 mb-0">
+                                            <small class="text-muted">
+                                                <i class="fas fa-bookmark me-1"></i>
+                                                Last studied: Unit 2, Lesson 3
+                                            </small>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!-- Levels Accordion -->
+        <div class="row g-4">
+            @foreach (var Unit in Model)
+            {
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="level-card border border-primary rounded overflow-hidden">
+                        <div class="level-header bg-primary p-4 d-flex justify-content-between align-items-center">
+                            <h3 class="text-white mb-0">Unit @Unit.Position: @Unit.Name</h3>
+                            <span class="badge bg-white text-primary py-2 px-3">Beginner</span>
+                        </div>
+                        <div class="level-body bg-white p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="text-muted"><i class="fas fa-book me-2"></i> @Unit.Lessons.Count Lessons</small>
+                                <small class="text-muted"><i class="fas fa-clock me-2"></i> @Unit.HoursWork</small>
+                                <small class="text-success"><i class="fas fa-check-circle me-2"></i> 3/@Unit.Lessons.Count Lessons Completed</small>
+                            </div>
+                            <p class="mb-4">@Unit.Description</p>
+
+                            <div class="lessons-accordion">
+                                <div class="accordion" id="unit@(Unit.Position)Accordion">
+                                    @foreach (var lesson in Unit.Lessons)
+                                    {
+                                        <div class="accordion-item border-0 mb-2">
+                                            <h2 class="accordion-header" id="heading-unit@(Unit.Position)-lesson@(lesson.Position)">
+                                                <button class="accordion-button collapsed bg-light"
+                                                        type="button"
+                                                        data-bs-toggle="collapse"
+                                                        data-bs-target="#lesson-unit@(Unit.Position)-lesson@(lesson.Position)"
+                                                        aria-expanded="false"
+                                                        aria-controls="lesson-unit@(Unit.Position)-lesson@(lesson.Position)">
+                                                    <i class="fas fa-play-circle text-primary me-3"></i> Lesson @lesson.Position: @lesson.Name
+                                                    <span class="ms-auto badge bg-primary rounded-pill">@lesson.MinutesWork min</span>
+                                                </button>
+                                            </h2>
+                                            <div id="lesson-unit@(Unit.Position)-lesson@(lesson.Position)"
+                                                 class="accordion-collapse collapse"
+                                                 aria-labelledby="heading-unit@(Unit.Position)-lesson@(lesson.Position)"
+                                                 data-bs-parent="#unit@(Unit.Position)Accordion">
+                                                <div class="accordion-body">
+                                                    <p>@lesson.Description</p>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <a href="@Url.Content("~/lesson/" + lesson.Url)" class="btn btn-primary text-white px-4 py-2 my-2 btn-border-radius">
+                                                            Start Learning
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <a href="trueOrFalse.html" class="btn btn-primary px-4">Continue Learning</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>
+

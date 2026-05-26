@@ -1,0 +1,269 @@
+﻿@using WebApplication1.ViewModel
+@using WebApplication1.SlideTypes
+
+@model SlideModel
+
+@{
+    var pageModel = Model.SlideContent as Choices;
+    var CurrntProgress = Model.SlideContent?.CurrentProgress;
+    int counter = 1;
+}
+
+<head>
+
+    <style>
+        .question-card {
+        border-left: 4px solid var(--bs-primary);
+        transition: all 0.3s;
+        }
+
+        .answer-option {
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        }
+
+        .answer-option:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .answer-option.selected {
+        background-color: rgba(13, 110, 253, 0.1);
+        border-color: var(--bs-primary);
+        }
+
+        .answer-option.selected::before {
+        content: "";
+        position: absolute;
+        left: -4px;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background-color: var(--bs-primary);
+        }
+
+        .answer-option.correct {
+        background-color: rgba(25, 135, 84, 0.1);
+        border-color: var(--bs-success);
+        }
+
+        .answer-option.incorrect {
+        background-color: rgba(220, 53, 69, 0.1);
+        border-color: var(--bs-danger);
+        }
+
+        .feedback-correct {
+        border-left: 4px solid var(--bs-success);
+        }
+
+        .feedback-incorrect {
+        border-left: 4px solid var(--bs-danger);
+        }
+
+        .option-letter {
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: var(--bs-primary);
+        color: white;
+        margin-right: 10px;
+        font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Question Content -->
+    <div class="container-fluid py-5">
+        <div class="container ">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 wow fadeIn" data-wow-delay="0.3s">
+
+                    <div class="col-12 mb-2">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                                <li class="breadcrumb-item"><a href="/level/@Model.levelLink">@Model.LevelName</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">@Model.unitName</li>
+                                <li class="breadcrumb-item active" aria-current="page">@Model.lessonName</li>
+                            </ol>
+                        </nav>
+
+                    </div>
+
+                    @* <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Your Progress</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Questions Completed:</span>
+                                <span>@Model.position/@Model.LessonCount</span>
+                            </div>
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 20%;"></div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Current Score:</span>
+                                <span>2 points</span>
+                            </div>
+                        </div>
+                    </div> *@
+                    @if(@CurrntProgress != null)
+                    {
+
+                     @await Html.PartialAsync("_ProgressCard", CurrntProgress);
+
+                    }
+
+                    <!-- Question Card -->
+                    <input type="hidden" id="SlideUrl" value="@Model.SlideUrl" />
+
+                    <div class="question-card card border-primary mb-4">
+
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">@Model.MaterTypeName</h5>
+                            <span class="badge bg-white text-primary">@Model.Point points</span>
+                        </div>
+
+
+                        <div class="card-body">
+                            <h4 class="mb-4">@Model.Name</h4>
+
+                            <!-- Answer Options -->
+                            <div class="mb-4">
+                                @foreach (var item in pageModel.Choice)
+                                {
+                                    <div class="answer-option card p-3 mb-2 border" onclick="selectOption(this, @counter)">
+                                        <div class="d-flex align-items-center">
+                                            <span class="option-letter">@counter</span>
+                                            <h5 class="mb-0">@item</h5>
+                                        </div>
+                                    </div>
+                                    counter = counter + 1;
+                                }
+
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="d-flex justify-content-between pt-3">
+                                <button class="btn btn-outline-primary" onclick="previousQuestion()">
+                                    <i class="fas fa-arrow-left me-2"></i> Previous
+                                </button>
+                                <button id="submitBtn" class="btn btn-primary" onclick="submitAnswer()" disabled>
+                                    Submit Answer
+                                </button>
+                                <button id="nextBtn" class="btn btn-primary d-none" onclick="nextQuestion()">
+                                    Next Question <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (same as previous pages) -->
+    <!-- SweetAlert2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        let selectedOption = null;
+        let NextSlideUrl = null;
+        let CheckAnswer = null;
+        let lastSlide = null;
+        let Answer = null;
+        function selectOption(element, option) {
+            // Remove selection from all options
+            document.querySelectorAll('.answer-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Select clicked option
+            element.classList.add('selected');
+            selectedOption = option;
+
+            // Enable submit button
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        function submitAnswer() {
+            if (!selectedOption) return;
+
+            // Disable all options
+            document.querySelectorAll('.answer-option').forEach(opt => {
+                opt.onclick = null;
+                opt.style.cursor = 'default';
+            });
+
+            var SlideUrl = document.getElementById('SlideUrl').value;
+             $.ajax({
+            url: '/SubmitSlide',
+            method: 'POST',
+            data: {
+                slideUrl: SlideUrl,
+                answer: selectedOption
+            },
+            success: function (response) {
+                NextSlideUrl = response.nextSlideUrl;
+                CheckAnswer = response.success ;
+                lastSlide = response.lastLesson;
+                Answer = response.answer;
+
+            if (CheckAnswer) {
+                // Highlight correct answer
+                document.querySelector(`.answer-option[onclick*="${selectedOption}"]`).classList.add('correct');
+
+            } else {
+                document.querySelector(`.answer-option[onclick*="${selectedOption}"]`).classList.add('incorrect');
+                document.querySelector(`.answer-option[onclick*="${Answer}"]`).classList.add('correct');
+            }
+
+            if (lastSlide) {
+                const nextBtn = document.getElementById("nextBtn");
+                nextBtn.innerHTML = `Back to Level Page <i class="fas fa-level-up-alt ms-2"></i>`;
+
+            }
+
+
+            // Switch buttons
+            document.getElementById('submitBtn').classList.add('d-none');
+            document.getElementById('nextBtn').classList.remove('d-none');
+
+            },
+            error: function (err) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops!',
+                    text: 'Your answer is incorrect. Please try again.',
+                    confirmButtonText: 'Got it'
+                });
+                console.error("Error: ", err);
+            }
+        });
+
+        }
+
+        function previousQuestion() {
+            // In a real implementation, this would load the previous question
+            alert('Loading previous question...');
+        }
+
+        function nextQuestion() {
+            if (NextSlideUrl) {
+                window.location.href = NextSlideUrl;
+            } else {
+                alert("Next slide URL not available yet.");
+            }
+        }
+    </script>
+
+</body>

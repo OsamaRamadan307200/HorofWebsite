@@ -1,0 +1,27 @@
+﻿@model WebApplication1.Models.ApplicationUser
+@{
+    var userInitials = $"{Model?.FirstName?.FirstOrDefault()}{Model?.LastName?.FirstOrDefault()}".ToUpper();
+    var userName = $"{Model?.FirstName} {Model?.LastName}".Trim();
+}
+
+<div class="dropdown ms-3">
+    <a class="d-flex align-items-center text-decoration-none dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 14px; font-weight: 600;">
+            @userInitials
+        </div>
+        <span class="text-dark">@userName</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><h6 class="dropdown-header">@Model?.Email</h6></li>
+        <li><a class="dropdown-item" href="@Url.Action("Index", "Dashboard")"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a></li>
+        @* <li><a class="dropdown-item" href="@Url.Action("Profile", "Account")"><i class="fa fa-user me-2"></i>Profile</a></li>
+        <li><a class="dropdown-item" href="@Url.Action("Settings", "Account")"><i class="fa fa-cog me-2"></i>Settings</a></li> *@
+        <li><hr class="dropdown-divider"></li>
+        <li>
+            <form action="@Url.Action("Logout", "Account")" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="dropdown-item text-danger"><i class="fa fa-sign-out-alt me-2"></i>Logout</button>
+            </form>
+        </li>
+    </ul>
+</div>

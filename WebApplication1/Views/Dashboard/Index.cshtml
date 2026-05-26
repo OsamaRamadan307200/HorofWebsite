@@ -1,0 +1,258 @@
+﻿@using WebApplication1.ViewModel
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid py-4">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white rounded-4">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="mb-2">Welcome back, @User.Identity.Name!</h1>
+                            <p class="mb-0 opacity-75">Ready to continue your learning journey?</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="study-streak">
+                                <i class="fas fa-fire fa-2x mb-2"></i>
+                                <h3 class="mb-0">@Model.Progress.StudyStreak</h3>
+                                <small>Day Streak</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Overview -->
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="card rounded-4 h-100">
+                <div class="card-header bg-transparent border-0 p-4">
+                    <h4 class="mb-0">
+                        <i class="fas fa-chart-line me-2 text-primary"></i>
+                        Your Progress
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-md-4 text-center">
+                            <div class="progress-circle" data-percent="@Model.Progress.OverallProgressPercent">
+                                <div class="progress-circle-inner">
+                                    <span class="progress-percent">@Model.Progress.OverallProgressPercent%</span>
+                                    <small>Complete</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="progress-stats">
+                                <div class="stat-item mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span><i class="fas fa-layer-group me-2"></i>Current Level</span>
+                                        <strong>Level @Model.Progress.CurrentLevel</strong>
+                                    </div>
+                                </div>
+                                <div class="stat-item mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span><i class="fas fa-book me-2"></i>Current Lesson</span>
+                                        <strong>@Model.Progress.CurrentLesson</strong>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span><i class="fas fa-clock me-2"></i>Study Time</span>
+@*                                         <strong>@Model.Progress.TotalStudyTime min</strong>
+ *@                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center">
+                        <a href="/Lesson/Continue" class="btn btn-primary btn-lg px-5 rounded-pill">
+                            <i class="fas fa-play me-2"></i>
+                            Continue Learning
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card rounded-4 h-100">
+                <div class="card-header bg-transparent border-0 p-4">
+                    <h5 class="mb-0">
+                        <i class="fas fa-trophy me-2 text-warning"></i>
+                        Recent Achievements
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Achievement badges would go here -->
+                    <div class="text-center text-muted">
+                        <i class="fas fa-medal fa-3x mb-3 opacity-25"></i>
+                        <p>Complete your first lesson to earn your first achievement!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Levels -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card rounded-4">
+                <div class="card-header bg-transparent border-0 p-4">
+                    <h4 class="mb-0">
+                        <i class="fas fa-graduation-cap me-2 text-success"></i>
+                        Learning Levels
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        @foreach (var level in Model.AvailableLevels)
+                        {
+                            var hasAccess = Model.Subscriptions.Any(s => s.LevelId == level.Id && s.Status == "active");
+                            var isCurrentLevel = Model.Progress.LevelId == level.Id;
+
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="card level-card @(isCurrentLevel ? "border-primary" : "") h-100">
+                                    @if (isCurrentLevel)
+                                    {
+                                        <div class="badge bg-primary position-absolute top-0 start-50 translate-middle px-3 py-2">
+                                            Current Level
+                                        </div>
+                                    }
+
+                                    <div class="card-body p-4 text-center">
+                                        <div class="level-icon mb-3">
+                                            <i class="fas fa-layer-group fa-3x text-primary"></i>
+                                        </div>
+                                        <h5 class="card-title">@level.Name</h5>
+                                        <p class="card-text text-muted">@level.Description</p>
+
+                                        @if (level.RequiresPayment && !hasAccess)
+                                        {
+                                            <div class="price mb-3">
+                                                <span class="h4 text-success">$@level.Price</span>
+                                                <small class="text-muted">/lifetime access</small>
+                                            </div>
+                                            <a href="/Payment/UpgradeRequired/@level.Id" class="btn btn-outline-primary">
+                                                <i class="fas fa-unlock me-2"></i>
+                                                Unlock Level
+                                            </a>
+                                        }
+                                        else if (hasAccess)
+                                        {
+                                            <div class="mb-3">
+                                                <span class="badge bg-success">
+                                                    <i class="fas fa-check me-2"></i>
+                                                    Access Granted
+                                                </span>
+                                            </div>
+                                            <a href="/Level/@level.Id" class="btn btn-primary">
+                                                <i class="fas fa-play me-2"></i>
+                                                Start Learning
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <div class="mb-3">
+                                                <span class="badge bg-success">
+                                                    <i class="fas fa-gift me-2"></i>
+                                                    Free
+                                                </span>
+                                            </div>
+                                            <a href="/Level/@level.Id" class="btn btn-primary">
+                                                <i class="fas fa-play me-2"></i>
+                                                Start Learning
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .progress-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: conic-gradient(#007bff 0deg, #007bff var(--percent), #e9ecef var(--percent), #e9ecef 360deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .progress-circle-inner {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .progress-percent {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #007bff;
+    }
+
+    .level-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border: 1px solid #e9ecef;
+    }
+
+        .level-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+    .study-streak {
+        text-align: center;
+    }
+
+    @@media (max-width: 768px) {
+        .progress-circle
+
+    {
+        width: 100px;
+        height: 100px;
+    }
+
+    .progress-circle-inner {
+        width: 80px;
+        height: 80px;
+    }
+
+    }
+</style>
+
+<script>
+    // Set progress circle percentage
+    document.addEventListener('DOMContentLoaded', function() {
+        const progressCircle = document.querySelector('.progress-circle');
+        if (progressCircle) {
+            const percent = progressCircle.dataset.percent;
+            const degrees = (percent / 100) * 360;
+            progressCircle.style.setProperty('--percent', degrees + 'deg');
+        }
+    });
+</script>

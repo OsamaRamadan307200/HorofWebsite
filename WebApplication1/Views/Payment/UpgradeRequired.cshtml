@@ -1,0 +1,394 @@
+﻿@using WebApplication1.ViewModel
+@using WebApplication1.enums
+@model UpgradeRequiredViewModel
+@{
+    ViewData["Title"] = $"Unlock {Model.Level.Name}";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Level Overview -->
+            <div class="card rounded-4 shadow-lg mb-4">
+                <div class="card-header bg-gradient text-white p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="mb-2">
+                                <i class="fas fa-lock me-3"></i>
+                                @Model.Level.Name
+                            </h1>
+                            <p class="mb-0 opacity-75">@Model.Level.Description</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="unlock-icon">
+                                <i class="fas fa-graduation-cap fa-4x opacity-25"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-star text-warning me-2"></i>What You'll Learn</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Advanced conversation skills
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Grammar mastery techniques
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Cultural context understanding
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Interactive exercises
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-chart-bar text-info me-2"></i>Course Stats</h5>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-number">@Model.Level.Units.Count</span>
+                                    <span class="stat-label">Units</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">@Model.Level.Units.Sum(u => u.Lessons.Count)</span>
+                                    <span class="stat-label">Lessons</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">6-8</span>
+                                    <span class="stat-label">Hours</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Plans -->
+            <div class="card rounded-4 shadow-lg">
+                <div class="card-header bg-transparent border-0 p-4">
+                    <h3 class="text-center mb-0">
+                        <i class="fas fa-credit-card me-2 text-primary"></i>
+                        Choose Your Plan
+                    </h3>
+                    <p class="text-center text-muted mb-0">Select the option that works best for you</p>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        @foreach (var price in Model.Prices)
+                        {
+                            var isPopular = price.Key == SubscriptionType.SingleLevel;
+                            var planName = price.Key switch
+                            {
+                                SubscriptionType.SingleLevel => "Lifetime Access",
+                                SubscriptionType.Monthly => "Monthly Access",
+                                SubscriptionType.Yearly => "Yearly Access",
+                                SubscriptionType.Lifetime => "Lifetime Premium",
+                                _ => "Plan"
+                            };
+                            var planDesc = price.Key switch
+                            {
+                                SubscriptionType.SingleLevel => "One-time payment, lifetime access to this level",
+                                SubscriptionType.Monthly => "Monthly subscription with full access",
+                                SubscriptionType.Yearly => "Yearly subscription - Best Value!",
+                                SubscriptionType.Lifetime => "Complete platform access forever",
+                                _ => "Access to this level"
+                            };
+                            var savings = price.Key == SubscriptionType.Yearly ? "Save 40%" : "";
+
+                            <div class="col-lg-4 mb-4">
+                                <div class="pricing-card @(isPopular ? "popular" : "") h-100">
+                                    @if (isPopular)
+                                    {
+                                        <div class="popular-badge">
+                                            <span>Most Popular</span>
+                                        </div>
+                                    }
+
+                                    <div class="pricing-header p-4 text-center">
+                                        <h5 class="plan-name">@planName</h5>
+                                        <div class="price">
+                                            <span class="currency">$</span>
+                                            <span class="amount">@price.Value</span>
+                                            @if (price.Key == SubscriptionType.Monthly)
+                                            {
+                                                <span class="period">/month</span>
+                                            }
+                                            else if (price.Key == SubscriptionType.Yearly)
+                                            {
+                                                <span class="period">/year</span>
+                                            }
+                                        </div>
+                                        @if (!string.IsNullOrEmpty(savings))
+                                        {
+                                            <div class="savings-badge">@savings</div>
+                                        }
+                                        <p class="plan-description">@planDesc</p>
+                                    </div>
+
+                                    <div class="pricing-features p-4">
+                                        <ul class="feature-list">
+                                            <li><i class="fas fa-check text-success me-2"></i>Full level access</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>All exercises & quizzes</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Progress tracking</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Mobile app access</li>
+                                            @if (price.Key != SubscriptionType.SingleLevel)
+                                            {
+                                                <li><i class="fas fa-check text-success me-2"></i>Priority support</li>
+                                                <li><i class="fas fa-check text-success me-2"></i>Early access features</li>
+                                            }
+                                        </ul>
+                                    </div>
+
+                                    <div class="pricing-footer p-4">
+                                        <button class="btn btn-purchase w-100"
+                                                onclick="purchaseLevel(@Model.Level.Id, '@price.Key')"
+                                                data-plan="@price.Key">
+                                            <i class="fas fa-credit-card me-2"></i>
+                                            Get Started
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <div class="security-badges">
+                            <img src="/images/stripe-badge.png" alt="Secured by Stripe" class="security-badge me-3">
+                            <img src="/images/ssl-badge.png" alt="SSL Secured" class="security-badge">
+                        </div>
+                        <p class="text-muted mt-3">
+                            <i class="fas fa-shield-alt me-2"></i>
+                            Secure payment processing. Cancel anytime. 30-day money-back guarantee.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment Processing Modal -->
+<div class="modal fade" id="paymentModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-5">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>Processing your payment...</h5>
+                <p class="text-muted">Please wait while we redirect you to the secure payment page.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .pricing-card {
+        border: 2px solid #e9ecef;
+        border-radius: 1rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.popular {
+            border-color: #007bff;
+            transform: scale(1.05);
+        }
+
+    .popular-badge {
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 0 0 10px 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .price {
+        margin: 1rem 0;
+    }
+
+    .currency {
+        font-size: 1.5rem;
+        vertical-align: top;
+    }
+
+    .amount {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #007bff;
+    }
+
+    .period {
+        font-size: 1rem;
+        color: #6c757d;
+    }
+
+    .savings-badge {
+        background: #28a745;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .feature-list {
+        list-style: none;
+        padding: 0;
+    }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+            .feature-list li:last-child {
+                border-bottom: none;
+            }
+
+    .btn-purchase {
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-purchase:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,123,255,0.3);
+            color: white;
+        }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+
+    .stat-number {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #007bff;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .security-badge {
+        height: 40px;
+        opacity: 0.7;
+    }
+
+    @@media (max-width: 768px) {
+        .pricing-card.popular
+
+    {
+        transform: none;
+        margin-bottom: 2rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    }
+</style>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+    const stripe = Stripe('@ViewBag.StripePublishableKey');
+
+    async function purchaseLevel(levelId, subscriptionType) {
+        try {
+            // Show loading modal
+            const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+            paymentModal.show();
+
+            // Create payment session
+            const response = await fetch('/Payment/CreatePaymentSession', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                },
+                body: JSON.stringify({
+                    levelId: levelId,
+                    subscriptionType: subscriptionType
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Redirect to Stripe Checkout
+                const { error } = await stripe.redirectToCheckout({
+                    sessionId: data.sessionId
+                });
+
+                if (error) {
+                    console.error('Stripe error:', error);
+                    paymentModal.hide();
+                    alert('Payment failed. Please try again.');
+                }
+            } else {
+                paymentModal.hide();
+                alert(data.message || 'Unable to process payment. Please try again.');
+            }
+        } catch (error) {
+            console.error('Payment error:', error);
+            document.getElementById('paymentModal').style.display = 'none';
+            alert('An error occurred. Please try again.');
+        }
+    }
+
+    // Add CSRF token to all requests
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add anti-forgery token if it doesn't exist
+        if (!document.querySelector('input[name="__RequestVerificationToken"]')) {
+            const tokenInput = document.createElement('input');
+            tokenInput.type = 'hidden';
+            tokenInput.name = '__RequestVerificationToken';
+            tokenInput.value = '@Html.AntiForgeryToken()';
+            document.body.appendChild(tokenInput);
+        }
+    });
+</script>

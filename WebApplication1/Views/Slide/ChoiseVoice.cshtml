@@ -1,0 +1,378 @@
+﻿@using WebApplication1.ViewModel
+@using WebApplication1.SlideTypes
+
+@model SlideModel
+
+@{
+    var pageModel = Model.SlideContent as ChoiseVoice;
+    int counter = 1;
+    var CurrntProgress = Model.SlideContent?.CurrentProgress;
+    string[] letters = { "A", "B", "C", "D", "E", "F" };
+}
+
+<head>
+    <style>
+        .question-card {
+            border-left: 4px solid var(--bs-primary);
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .audio-choice {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #dee2e6;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .audio-choice::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+                transition: left 0.5s;
+            }
+
+            .audio-choice:hover::before {
+                left: 100%;
+            }
+
+            .audio-choice:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+                border-color: var(--bs-primary);
+            }
+
+            .audio-choice.selected {
+                background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(13, 110, 253, 0.05) 100%);
+                border-color: var(--bs-primary);
+                transform: translateY(-2px);
+            }
+
+            .audio-choice.correct {
+                background: linear-gradient(135deg, rgba(25, 135, 84, 0.1) 0%, rgba(25, 135, 84, 0.05) 100%);
+                border-color: var(--bs-success);
+                animation: correctAnswer 0.6s ease-in-out;
+            }
+
+            .audio-choice.incorrect {
+                background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(220, 53, 69, 0.05) 100%);
+                border-color: var(--bs-danger);
+                animation: incorrectAnswer 0.6s ease-in-out;
+            }
+
+        @@keyframes correctAnswer {
+            0%, 100% {
+                transform: translateY(-2px);
+            }
+
+            25% {
+                transform: translateY(-5px) scale(1.02);
+            }
+
+            75% {
+                transform: translateY(-3px);
+            }
+        }
+
+        @@keyframes incorrectAnswer {
+            0%, 100% {
+                transform: translateY(-2px);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        .choice-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .choice-letter {
+            width: 40px;
+            height: 40px;
+            background: var(--bs-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .audio-player-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+            .audio-player-container audio {
+                width: 100%;
+                max-width: 300px;
+                height: 40px;
+            }
+
+        .feedback-correct {
+            border-left: 4px solid var(--bs-success);
+        }
+
+        .feedback-incorrect {
+            border-left: 4px solid var(--bs-danger);
+        }
+
+        /* Custom audio player styling */
+        audio::-webkit-media-controls-panel {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        audio::-webkit-media-controls-play-button {
+            background-color: var(--bs-primary);
+            border-radius: 50%;
+        }
+
+        /* For Firefox */
+        audio {
+            border-radius: 8px;
+            outline: none;
+        }
+    </style>
+</head>
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 wow fadeIn" data-wow-delay="0.3s">
+
+                <div class="col-12 mb-2">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item"><a href="/level/@Model.levelLink">@Model.LevelName</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">@Model.unitName</li>
+                            <li class="breadcrumb-item active" aria-current="page">@Model.lessonName</li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <!-- Lesson Progress -->
+                @* <div class="card border-primary mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Your Progress</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Questions Completed:</span>
+                            <span>@Model.position/@Model.LessonCount</span>
+                        </div>
+                        <div class="progress mb-3" style="height: 10px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: @((Model.position * 100) / Model.LessonCount)%;"></div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Current Score:</span>
+                            <span>2 points</span>
+                        </div>
+                    </div>
+                </div> *@
+
+                @if (@CurrntProgress != null)
+                {
+
+                    @await Html.PartialAsync("_ProgressCard", CurrntProgress)
+                    ;
+
+                }
+
+                <!-- Question Card -->
+                <input type="hidden" id="SlideUrl" value="@Model.SlideUrl" />
+
+                <div class="question-card card border-primary mb-4">
+                    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">@Model.MaterTypeName</h5>
+                        <span class="badge bg-white text-primary">@Model.Point points</span>
+                    </div>
+
+                    <div class="card-body">
+                        <h4 class="mb-4">@Model.MaterTypeDescription</h4>
+
+                        <!-- Question Text -->
+                        <div class="question-text">
+                            <i class="fas fa-question-circle text-primary me-3"></i>
+                            @Model.Name
+                        </div>
+
+                        <!-- Audio Choices -->
+                        <div class="mb-4">
+                            <div class="row">
+                                @foreach (var Link in pageModel.VoiceLinks)
+                                {
+                                    <div class="col-md-6 mb-3">
+                                        <div class="audio-choice" onclick="selectChoice(this, @counter)" data-choice="@counter">
+                                            <div class="choice-header">
+                                                <div class="choice-letter">@letters[counter - 1]</div>
+                                                <div class="badge bg-secondary">Choice @counter</div>
+                                            </div>
+
+                                            <!-- Simple HTML5 Audio Player -->
+                                            <div class="audio-player-container">
+                                                <audio controls preload="metadata" onclick="event.stopPropagation()">
+                                                    <source src="~/audio/@Link" type="audio/mpeg">
+                                                    <source src="~/audio/@Link" type="audio/ogg">
+                                                    <source src="~/audio/@Link" type="audio/wav">
+                                                    Your browser does not support audio playback.
+                                                </audio>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    counter = counter + 1;
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="d-flex justify-content-between pt-3">
+                            <button class="btn btn-outline-primary" onclick="previousQuestion()">
+                                <i class="fas fa-arrow-left me-2"></i> Previous
+                            </button>
+                            <button id="submitBtn" class="btn btn-primary" onclick="submitAnswer()" disabled>
+                                Submit Answer
+                            </button>
+                            <button id="nextBtn" class="btn btn-primary d-none" onclick="nextQuestion()">
+                                Next Question <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedChoice = null;
+    let selectedOption = null;
+    let NextSlideUrl = null;
+    let CheckAnswer = false;
+    let lastSlide = false;
+    let Answer = null;
+
+    function selectChoice(element, option) {
+        // Remove selection from all choices
+        document.querySelectorAll('.audio-choice').forEach(choice => {
+            choice.classList.remove('selected');
+        });
+
+        // Select clicked choice
+        element.classList.add('selected');
+        selectedChoice = element;
+        selectedOption = option;
+
+        // Enable submit button
+        document.getElementById('submitBtn').disabled = false;
+    }
+
+    function submitAnswer() {
+        if (!selectedChoice) return;
+
+        // Stop all audio playback
+        document.querySelectorAll('audio').forEach(audio => {
+            audio.pause();
+        });
+
+        // Disable all choices
+        document.querySelectorAll('.audio-choice').forEach(choice => {
+            choice.onclick = null;
+            choice.style.cursor = 'default';
+        });
+
+        var SlideUrl = document.getElementById('SlideUrl').value;
+        $.ajax({
+            url: '/SubmitSlide',
+            method: 'POST',
+            data: {
+                slideUrl: SlideUrl,
+                answer: selectedOption
+            },
+            success: function (response) {
+                NextSlideUrl = response.nextSlideUrl;
+                CheckAnswer = response.success;
+                lastSlide = response.lastLesson;
+                Answer = response.answer;
+
+                if (CheckAnswer) {
+                    // Highlight correct answer
+                    selectedChoice.classList.add('correct');
+                } else {
+                    selectedChoice.classList.add('incorrect');
+                    // Find and highlight the correct answer
+                    const correctChoiceElement = document.querySelector(`[data-choice="${Answer}"]`);
+                    if (correctChoiceElement) {
+                        correctChoiceElement.classList.add('correct');
+                    }
+                }
+
+                if (lastSlide) {
+                    const nextBtn = document.getElementById("nextBtn");
+                    nextBtn.innerHTML = `Back to Level Page <i class="fas fa-level-up-alt ms-2"></i>`;
+                }
+
+                // Switch buttons
+                document.getElementById('submitBtn').classList.add('d-none');
+                document.getElementById('nextBtn').classList.remove('d-none');
+
+            },
+            error: function (err) {
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops!',
+                        text: 'Something went wrong. Please try again.',
+                        confirmButtonText: 'Got it'
+                    });
+                } else {
+                    alert('Something went wrong. Please try again.');
+                }
+                console.error("Error: ", err);
+            }
+        });
+    }
+
+    function previousQuestion() {
+        // Navigate to previous question
+        window.history.back();
+    }
+
+    function nextQuestion() {
+        if (NextSlideUrl) {
+            window.location.href = NextSlideUrl;
+        } else {
+            alert("Next slide URL not available yet.");
+        }
+    }
+</script>

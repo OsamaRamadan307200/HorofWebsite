@@ -1,0 +1,610 @@
+﻿@using WebApplication1.ViewModel
+@using WebApplication1.SlideTypes
+
+@model SlideModel
+
+@{
+    var pageModel = Model.SlideContent as VoiceChoices;
+    int counter = 1;
+
+}
+
+<head>
+
+    <style>
+        .question-card {
+            border-left: 4px solid var(--bs-primary);
+        }
+
+        .audio-player {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+            color: white;
+            border: none;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+        }
+
+            .play-btn:hover {
+                transform: scale(1.1);
+                box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+            }
+
+            .play-btn.playing {
+                background: linear-gradient(135deg, var(--bs-danger) 0%, #c82333 100%);
+                animation: pulse 1.5s infinite;
+            }
+
+        @@keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .control-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #6c757d;
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+            .control-btn:hover {
+                background: #495057;
+                transform: translateY(-2px);
+            }
+
+        .choice-option {
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 10px 0;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .choice-option::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+                transition: left 0.5s;
+            }
+
+            .choice-option:hover::before {
+                left: 100%;
+            }
+
+            .choice-option:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+                border-color: var(--bs-primary);
+            }
+
+            .choice-option.selected {
+                background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(13, 110, 253, 0.05) 100%);
+                border-color: var(--bs-primary);
+                transform: translateY(-2px);
+            }
+
+            .choice-option.correct {
+                background: linear-gradient(135deg, rgba(25, 135, 84, 0.1) 0%, rgba(25, 135, 84, 0.05) 100%);
+                border-color: var(--bs-success);
+                animation: correctAnswer 0.6s ease-in-out;
+            }
+
+            .choice-option.incorrect {
+                background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(220, 53, 69, 0.05) 100%);
+                border-color: var(--bs-danger);
+                animation: incorrectAnswer 0.6s ease-in-out;
+            }
+
+        @@keyframes correctAnswer {
+            0%, 100% {
+                transform: translateY(-2px);
+            }
+
+            25% {
+                transform: translateY(-5px) scale(1.02);
+            }
+
+            75% {
+                transform: translateY(-3px);
+            }
+        }
+
+        @@keyframes incorrectAnswer {
+            0%, 100% {
+                transform: translateY(-2px);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        .choice-text {
+            font-size: 1.4rem;
+            font-weight: bold;
+            direction: rtl;
+            unicode-bidi: bidi-override;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .choice-translation {
+            font-size: 1rem;
+            color: #6c757d;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .choice-letter {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 30px;
+            height: 30px;
+            background: var(--bs-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .playback-speed {
+            width: 80px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 8px;
+            background: white;
+            font-size: 0.9rem;
+        }
+
+            .playback-speed:focus {
+                outline: none;
+                border-color: var(--bs-primary);
+            }
+
+        .feedback-correct {
+            border-left: 4px solid var(--bs-success);
+        }
+
+        .feedback-incorrect {
+            border-left: 4px solid var(--bs-danger);
+        }
+
+        .audio-wave {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .wave-bar {
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background: var(--bs-primary);
+            margin: 0 2px;
+            border-radius: 2px;
+            animation: wave 1.5s infinite ease-in-out;
+        }
+
+            .wave-bar:nth-child(2) {
+                animation-delay: 0.1s;
+            }
+
+            .wave-bar:nth-child(3) {
+                animation-delay: 0.2s;
+            }
+
+            .wave-bar:nth-child(4) {
+                animation-delay: 0.3s;
+            }
+
+            .wave-bar:nth-child(5) {
+                animation-delay: 0.4s;
+            }
+
+        @@keyframes wave {
+            0%, 40%, 100% {
+                transform: scaleY(0.4);
+            }
+
+            20% {
+                transform: scaleY(1);
+            }
+        }
+
+        .play-count {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Question Content -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 wow fadeIn" data-wow-delay="0.3s">
+                    
+                    <div class="col-12 mb-2">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                                <li class="breadcrumb-item"><a href="/level/@Model.levelLink">@Model.LevelName</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">@Model.unitName</li>
+                                <li class="breadcrumb-item active" aria-current="page">@Model.lessonName</li>
+                            </ol>
+                        </nav>
+
+                    </div>
+
+                    <!-- Lesson Progress -->
+                    <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Your Progress</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Questions Completed:</span>
+                                <span>@Model.position/@Model.LessonCount</span>
+                            </div>
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 20%;"></div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Current Score:</span>
+                                <span>2 points</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <input type="hidden" id="SlideUrl" value="@Model.SlideUrl" />
+
+                    <div class="question-card card border-primary mb-4">
+
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">@Model.MaterTypeName</h5>
+                            <span class="badge bg-white text-primary">@Model.Point points</span>
+                        </div>
+
+
+                        <div class="card-body">
+                            <h4 class="mb-4">@Model.MaterTypeDescription</h4>
+
+                            <!-- Audio Player -->
+                            <div class="audio-player text-center">
+                                <i class="fas fa-volume-up fa-3x text-primary mb-3"></i>
+                                <h5 class="mb-2">Listen to the word</h5>
+                                <small class="text-muted">You can replay the audio multiple times</small>
+
+                                <!-- Audio Wave Animation -->
+                                <div class="audio-wave d-none" id="audioWave">
+                                    <span class="wave-bar"></span>
+                                    <span class="wave-bar"></span>
+                                    <span class="wave-bar"></span>
+                                    <span class="wave-bar"></span>
+                                    <span class="wave-bar"></span>
+                                </div>
+
+                                <div class="audio-controls">
+                                    <button class="control-btn" onclick="skipBack()" title="Rewind 5 seconds">
+                                        <i class="fas fa-backward"></i>
+                                    </button>
+                                    <button id="playBtn" class="play-btn" onclick="togglePlay()" title="Play/Pause">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <button class="control-btn" onclick="skipForward()" title="Forward 5 seconds">
+                                        <i class="fas fa-forward"></i>
+                                    </button>
+                                </div>
+
+
+                                <div class="d-flex justify-content-center align-items-center mt-3">
+                                    <small class="me-2">Playback speed:</small>
+                                    <select class="playback-speed" onchange="changeSpeed(this.value)">
+                                        <option value="0.5">0.5x (Slow)</option>
+                                        <option value="0.75">0.75x</option>
+                                        <option value="1" selected>1x (Normal)</option>
+                                        <option value="1.25">1.25x</option>
+                                        <option value="1.5">1.5x (Fast)</option>
+                                    </select>
+                                </div>
+
+                                <div class="play-count">
+                                    <i class="fas fa-play-circle"></i> Play count: <span id="playCount">0</span>
+                                </div>
+
+
+                                <audio id="audioPlayer" preload="auto">
+                                    <source src="~/audio/@pageModel.VoiceLink" type="audio/mpeg">
+                                    <source src="~/audio/@pageModel.VoiceLink" type="audio/ogg">
+
+                                    Your browser does not support audio playback.
+                                </audio>
+
+                            </div>
+
+                            <!-- Multiple Choice Options -->
+
+                            <div class="mb-4">
+                                <div class="row">
+                                @foreach (var item in pageModel.Choice)
+                                {
+
+                                    <div class="col-md-6 mb-3">
+                                        <div class="choice-option" onclick="selectChoice(this, @counter)" data-choice="@counter">
+                                            <div class="choice-letter">@counter</div>
+                                            <div class="choice-text">@item</div>
+                                      </div>
+                                    </div>
+
+                                    counter = counter + 1;
+                                }
+                                </div>
+
+                            </div>
+                            <!-- Navigation Buttons -->
+                            <div class="d-flex justify-content-between pt-3">
+                                <button class="btn btn-outline-primary" onclick="previousQuestion()">
+                                    <i class="fas fa-arrow-left me-2"></i> Previous
+                                </button>
+                                <button id="submitBtn" class="btn btn-primary" onclick="submitAnswer()" disabled>
+                                    Submit Answer
+                                </button>
+                                <button id="nextBtn" class="btn btn-primary d-none" onclick="nextQuestion()">
+                                    Next Question <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Audio player functionality
+        const audio = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const audioWave = document.getElementById('audioWave');
+        const playCountSpan = document.getElementById('playCount');
+        let isPlaying = false;
+        let playCount = 0;
+        let selectedChoice = null;
+        let selectedCorrect = false;
+        let selectedOption = null;
+
+
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                playBtn.classList.remove('playing');
+                audioWave.classList.add('d-none');
+            } else {
+                audio.play();
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                playBtn.classList.add('playing');
+                audioWave.classList.remove('d-none');
+                playCount++;
+                playCountSpan.textContent = playCount;
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function skipBack() {
+            audio.currentTime = Math.max(0, audio.currentTime - 5);
+        }
+
+        function skipForward() {
+            audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+        }
+
+        function changeSpeed(speed) {
+            audio.playbackRate = parseFloat(speed);
+        }
+
+        function selectChoice(element, Option) {
+            // Remove selection from all choices
+            document.querySelectorAll('.choice-option').forEach(choice => {
+                choice.classList.remove('selected');
+            });
+
+            // Select clicked choice
+            element.classList.add('selected');
+            selectedChoice = element;
+            selectedOption = Option;
+
+            // Enable submit button
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        function submitAnswer() {
+            if (!selectedChoice) return;
+
+           
+            // Disable all choices
+            document.querySelectorAll('.choice-option').forEach(choice => {
+                choice.onclick = null;
+                choice.style.cursor = 'default';
+            });
+
+             var SlideUrl = document.getElementById('SlideUrl').value;
+             $.ajax({
+            url: '/SubmitSlide',
+            method: 'POST',
+            data: {
+                slideUrl: SlideUrl,
+                answer: selectedOption
+            },
+            success: function (response) {
+                NextSlideUrl = response.nextSlideUrl;
+                CheckAnswer = response.success ;
+                lastSlide = response.lastLesson;
+                Answer = response.answer;
+
+            if (CheckAnswer) {
+                // Highlight correct answer
+                                selectedChoice.classList.add('correct');
+
+            } else {
+                selectedChoice.classList.add('incorrect');
+                document.querySelector(`.choice-option[onclick*="${Answer}"]`).classList.add('correct');
+            }
+
+            if (lastSlide) {
+                const nextBtn = document.getElementById("nextBtn");
+                nextBtn.innerHTML = `Back to Level Page <i class="fas fa-level-up-alt ms-2"></i>`;
+
+            }
+
+            // Pause audio if playing
+            if (isPlaying) {
+                togglePlay();
+            }
+
+            // Switch buttons
+            document.getElementById('submitBtn').classList.add('d-none');
+            document.getElementById('nextBtn').classList.remove('d-none');
+
+            },
+            error: function (err) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops!',
+                    text: 'Your answer is incorrect. Please try again.',
+                    confirmButtonText: 'Got it'
+                });
+                console.error("Error: ", err);
+            }
+        });
+
+        }
+
+        function previousQuestion() {
+            window.location.href = "question3.html";
+        }
+
+        function nextQuestion() {
+            if (NextSlideUrl) {
+                window.location.href = NextSlideUrl;
+            } else {
+                alert("Next slide URL not available yet.");
+            }
+        }
+
+        // Audio event listeners
+        audio.addEventListener('ended', function() {
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            playBtn.classList.remove('playing');
+            audioWave.classList.add('d-none');
+            isPlaying = false;
+        });
+
+        audio.addEventListener('loadstart', function() {
+            console.log('Audio loading started');
+        });
+
+        audio.addEventListener('error', function(e) {
+            console.log('Audio error:', e);
+            alert('عذراً، حدث خطأ في تحميل الملف الصوتي');
+        });
+
+        // Simulate audio file (since we don't have real audio)
+        // In real implementation, you would have actual audio files
+        // document.addEventListener('DOMContentLoaded', function() {
+        //     // Create a simple beep sound for demonstration
+        //     createSimpleAudio();
+        // });
+
+        // function createSimpleAudio() {
+        //     // This is just for demonstration - in real app you'd use actual audio files
+        //     const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        //     audio.addEventListener('play', function() {
+        //         // Simulate "kitab" sound with beeps
+        //         if (audioContext.state === 'suspended') {
+        //             audioContext.resume();
+        //         }
+
+        //         const oscillator = audioContext.createOscillator();
+        //         const gainNode = audioContext.createGain();
+
+        //         oscillator.connect(gainNode);
+        //         gainNode.connect(audioContext.destination);
+
+        //         oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+        //         gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        //         gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+
+        //         oscillator.start(audioContext.currentTime);
+        //         oscillator.stop(audioContext.currentTime + 1);
+
+        //         // Auto stop after 1 second
+        //         setTimeout(() => {
+        //             if (isPlaying) {
+        //                 togglePlay();
+        //             }
+        //         }, 1000);
+        //     });
+        // }
+    </script>
+</body>

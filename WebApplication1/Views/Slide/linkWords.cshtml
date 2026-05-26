@@ -1,0 +1,463 @@
+﻿@using WebApplication1.ViewModel
+@using WebApplication1.SlideTypes
+
+@model SlideModel
+
+@{
+    var pageModel = Model.SlideContent as linkWords;
+    int FirCounter = 1, SecCounter = 1;
+}
+
+<head>
+
+
+    <style>
+        .question-card {
+        border-left: 4px solid var(--bs-primary);
+        transition: all 0.3s;
+        }
+
+        .match-option {
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 2px solid #dee2e6;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 10px 0;
+        }
+
+        .match-option:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .match-option.selected {
+        background-color: rgba(13, 110, 253, 0.1);
+        border-color: var(--bs-primary);
+        }
+
+        .match-option.correct {
+        background-color: rgba(25, 135, 84, 0.1);
+        border-color: var(--bs-success);
+        }
+
+        .match-option.incorrect {
+        background-color: rgba(220, 53, 69, 0.1);
+        border-color: var(--bs-danger);
+        }
+
+        .feedback-correct {
+        border-left: 4px solid var(--bs-success);
+        }
+
+        .feedback-incorrect {
+        border-left: 4px solid var(--bs-danger);
+        }
+
+        .arabic-text {
+        font-size: 1.8rem;
+        font-weight: bold;
+        direction: rtl;
+        unicode-bidi: bidi-override;
+        }
+
+        .equation-text {
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-align: center;
+        }
+
+        .connection-line {
+        position: absolute;
+        height: 3px;
+        background: #000000;
+        z-index: 10;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        pointer-events: none;
+        }
+
+        .match-container {
+        position: relative;
+        overflow: visible;
+        min-height: 300px;
+        }
+
+        .match-option {
+        position: relative;
+        z-index: 20;
+        }
+
+        .connection-line.correct {
+        background: var(--bs-success);
+        }
+
+        .connection-line.incorrect {
+        background: var(--bs-danger);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Question Content -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 wow fadeIn" data-wow-delay="0.3s">
+
+                    <div class="col-12 mb-2">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                                <li class="breadcrumb-item"><a href="/level/@Model.levelLink">@Model.LevelName</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">@Model.unitName</li>
+                                <li class="breadcrumb-item active" aria-current="page">@Model.lessonName</li>
+                            </ol>
+                        </nav>
+
+                    </div>
+
+
+                    <!-- Lesson Progress -->
+                    <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Your Progress</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Questions Completed:</span>
+                                <span>@Model.position/@Model.LessonCount</span>
+                            </div>
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 20%;"></div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Current Score:</span>
+                                <span>2 points</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <input type="hidden" id="SlideUrl" value="@Model.SlideUrl" />
+
+                    <div class="question-card card border-primary mb-4">
+
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">@Model.MaterTypeName</h5>
+                            <span class="badge bg-white text-primary">@Model.Point points</span>
+                        </div>
+
+                        <div class="card-body">
+                            <h4 class="mb-4 text-center">@Model.MaterTypeDescription</h4>
+
+                            <!-- Matching Exercise -->
+                            <div class="match-container">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        
+                                        @foreach(var item in pageModel.FirstCol){
+
+                                            <div class="match-option" data-left="@FirCounter" onclick="selectLeft(this, @FirCounter)">
+                                                <div class="equation-text ">@item</div>
+                                            </div>
+                                            FirCounter = FirCounter + 1 ;
+
+                                        }
+
+                                    </div>
+
+                                    <div class="col-md-6">
+@*                                         <h5 class="text-center mb-3">النتائج</h5>*@
+
+                                        @foreach (var item in pageModel.SecondCol)
+                                        {
+
+                                            <div class="match-option" data-right="@SecCounter" onclick="selectRight(this, @SecCounter)">
+                                                <div class="equation-text">@item</div>
+                                            </div>
+                                            SecCounter = SecCounter + 1;
+
+                                        }
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            <!-- Feedback (initially hidden) -->
+                            <div id="feedback" class="d-none mt-4">
+                                <div class="alert feedback-correct alert-success d-flex align-items-center">
+                                    <i class="fas fa-check-circle fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="alert-heading">ممتاز!</h5>
+                                        <p class="mb-0">لقد وصلت جميع المعادلات بشكل صحيح.</p>
+                                    </div>
+                                </div>
+                                <div class="alert feedback-incorrect alert-warning d-flex align-items-center">
+                                    <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="alert-heading">تحقق من إجاباتك</h5>
+                                        <p class="mb-0">بعض الوصلات غير صحيحة. راجع الأخطاء المحددة.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                           
+                            <div class="d-flex justify-content-between pt-3">
+                                <button class="btn btn-outline-primary" onclick="previousQuestion()">
+                                    <i class="fas fa-arrow-left me-2"></i> Previous
+                                </button>
+                                <button id="submitBtn" class="btn btn-primary" onclick="submitAnswer()" disabled>
+                                    Submit Answer
+                                </button>
+                                <button id="nextBtn" class="btn btn-primary d-none" onclick="nextQuestion()">
+                                    Next Question <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedLeft = null;
+        let selectedRight = null;
+        let matches = {};
+        // let correctMatches = {1: 1, 2: 2, 3: 3};
+
+             // Get the lengths from C# and find the shorter one
+        var firstColLength = @pageModel.FirstCol.Count();
+        var secondColLength = @pageModel.SecondCol.Count();
+
+        // Get the shorter length
+        var shorterLength = Math.min(firstColLength, secondColLength);
+
+        console.log('First Column Length:', firstColLength);
+        console.log('Second Column Length:', secondColLength);
+        console.log('Shorter Length:', shorterLength);
+
+
+        function selectLeft(element, id) {
+            // Remove previous selection
+            document.querySelectorAll('[data-left]').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            // Remove existing connection line for this element
+            const existingLine = document.querySelector(`[data-connection="${id}"]`);
+            if (existingLine) {
+                existingLine.remove();
+                // Remove this match from matches object
+                delete matches[id];
+            }
+
+            element.classList.add('selected');
+            selectedLeft = id;
+
+            // Try to make a match if right side is selected
+            if (selectedRight) {
+                makeMatch();
+            }
+        }
+
+        function selectRight(element, id) {
+            // Remove previous selection
+            document.querySelectorAll('[data-right]').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            // Check if this right element is already connected and remove that connection
+            for (let leftId in matches) {
+                if (matches[leftId] === id) {
+                    const existingLine = document.querySelector(`[data-connection="${leftId}"]`);
+                    if (existingLine) {
+                        existingLine.remove();
+                    }
+                    delete matches[leftId];
+                    break;
+                }
+            }
+
+            element.classList.add('selected');
+            selectedRight = id;
+
+            // Try to make a match if left side is selected
+            if (selectedLeft) {
+                makeMatch();
+            }
+        }
+
+        function makeMatch() {
+            if (selectedLeft && selectedRight) {
+                matches[selectedLeft] = selectedRight;
+
+                // Draw connection line
+                drawConnectionLine(selectedLeft, selectedRight);
+
+                // Clear selections
+                document.querySelectorAll('.match-option').forEach(el => {
+                    el.classList.remove('selected');
+                });
+
+                selectedLeft = null;
+                selectedRight = null;
+
+                // Check if all matches are made
+                if (Object.keys(matches).length === shorterLength) {
+                    document.getElementById('submitBtn').disabled = false;
+                }
+            }
+        }
+
+        function drawConnectionLine(leftId, rightId) {
+            const leftElement = document.querySelector(`[data-left="${leftId}"]`);
+            const rightElement = document.querySelector(`[data-right="${rightId}"]`);
+            const container = document.querySelector('.match-container');
+
+            // Remove existing line for this left element
+            const existingLine = document.querySelector(`[data-connection="${leftId}"]`);
+            if (existingLine) {
+                existingLine.remove();
+            }
+
+            // Get positions relative to the container
+            const containerRect = container.getBoundingClientRect();
+            const leftRect = leftElement.getBoundingClientRect();
+            const rightRect = rightElement.getBoundingClientRect();
+
+            // Calculate connection points (center right of left box, center left of right box)
+            const startX = leftRect.right - containerRect.left;
+            const startY = leftRect.top + (leftRect.height / 2) - containerRect.top;
+            const endX = rightRect.left - containerRect.left;
+            const endY = rightRect.top + (rightRect.height / 2) - containerRect.top;
+
+            // Calculate line dimensions and angle
+            const deltaX = endX - startX;
+            const deltaY = endY - startY;
+            const lineLength = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            const angle = Math.atan2(deltaY, deltaX) * 180 / Math.PI;
+
+            // Create line element
+            const line = document.createElement('div');
+            line.className = 'connection-line';
+            line.setAttribute('data-connection', leftId);
+            line.style.position = 'absolute';
+            line.style.left = startX + 'px';
+            line.style.top = startY + 'px';
+            line.style.width = lineLength + 'px';
+            line.style.height = '3px';
+            line.style.transform = `rotate(${angle}deg)`;
+            line.style.transformOrigin = '0 50%';
+            line.style.zIndex = '10';
+
+            container.appendChild(line);
+        }
+
+        function submitAnswer() {
+            console.log(matches);
+
+            var SlideUrl = document.getElementById('SlideUrl').value;
+            $.ajax({
+                url: '/SubmitSlide',
+                method: 'POST',
+                data: {
+                    slideUrl: SlideUrl,
+                    answer: JSON.stringify(matches)
+                },
+                success: function (response) {
+
+                    console.log(response);
+                    NextSlideUrl = response.nextSlideUrl;
+                    CheckAnswer = response.success ;
+                    lastSlide = response.lastLesson;
+                    Answer = response.answer;
+
+                    let correctMatches = typeof response.answer === 'string' ? JSON.parse(response.answer) : response.answer;
+                    console.log(correctMatches);
+                    for (let leftId in matches) {
+                        console.log(leftId);
+
+                        const rightId = matches[leftId];
+                        const isCorrect = correctMatches[ parseInt(leftId) ] === rightId;
+                        console.log(correctMatches[ parseInt(leftId) ] + "=>" + rightId);
+                        const leftElement = document.querySelector(`[data-left="${leftId}"]`);
+                        const rightElement = document.querySelector(`[data-right="${rightId}"]`);
+                        const connectionLine = document.querySelector(`[data-connection="${leftId}"]`);
+
+                        if (isCorrect) {
+                            leftElement.classList.add('correct');
+                            rightElement.classList.add('correct');
+                            if (connectionLine) {
+                                connectionLine.classList.add('correct');
+                            }
+                        } else {
+                            leftElement.classList.add('incorrect');
+                            rightElement.classList.add('incorrect');
+                            if (connectionLine) {
+                                connectionLine.classList.add('incorrect');
+                            }
+                            allCorrect = false;
+                        }
+                    }
+
+                
+                    document.querySelectorAll('.match-option').forEach(el => {
+                        el.onclick = null;
+                        el.style.cursor = 'default';
+                    });
+
+                    // Switch buttons
+                    document.getElementById('submitBtn').classList.add('d-none');
+                    document.getElementById('nextBtn').classList.remove('d-none');
+
+                },
+                error: function (err) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops!',
+                        text: 'Your answer is incorrect. Please try again.',
+                        confirmButtonText: 'Got it'
+                });
+                console.error("Error: ", err);
+                }
+            });
+
+            // Disable all options
+            document.querySelectorAll('.match-option').forEach(el => {
+                el.onclick = null;
+                el.style.cursor = 'default';
+            });
+
+            // Switch buttons
+            document.getElementById('submitBtn').classList.add('d-none');
+            document.getElementById('nextBtn').classList.remove('d-none');
+        }
+
+        function previousQuestion() {
+            window.location.href = "question1.html";
+        }
+
+        function nextQuestion() {
+            if (NextSlideUrl) {
+                window.location.href = NextSlideUrl;
+            } else {
+                alert("Next slide URL not available yet.");
+            }
+        }
+
+        // Add window resize handler to redraw lines
+        window.addEventListener('resize', function() {
+            // Redraw all connection lines when window is resized
+            for (let leftId in matches) {
+                const rightId = matches[leftId];
+                drawConnectionLine(leftId, rightId);
+            }
+        });
+    </script>
+</body>

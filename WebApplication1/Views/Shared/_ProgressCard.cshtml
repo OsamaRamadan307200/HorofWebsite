@@ -1,0 +1,34 @@
+﻿@using WebApplication1.ViewModel
+@model ProgressModel
+
+@{
+    var percentage = Model.LessonCount > 0
+        ? (int)Math.Round((double)Model.CurrentSlideIndex / Model.LessonCount * 100)
+        : 0;
+}
+
+<div class="card border-primary mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Your Progress</h5>
+    </div>
+    <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+            <span>Questions Completed:</span>
+            <span>@Model.CurrentSlideIndex/@Model.LessonCount -- @percentage</span>
+        </div>
+        <div class="progress mb-3" style="height: 10px;">
+            <div class="progress-bar bg-primary" role="progressbar"
+                 style="width:@percentage%;"
+                 aria-valuenow="@percentage"
+                 aria-valuemin="0" aria-valuemax="100">
+            </div>
+        </div>
+        <div class="d-flex justify-content-between">
+            <span>Current Score:</span>
+            <span>@Model.Score  Correct Answers</span>
+        </div>
+    </div>
+</div>
+
+<script>
+</script>

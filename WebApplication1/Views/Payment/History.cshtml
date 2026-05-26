@@ -1,0 +1,166 @@
+﻿@model List<PaymentTransaction>
+@{
+    ViewData["Title"] = "Payment History";
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>
+                    <i class="fas fa-history me-2"></i>
+                    Payment History
+                </h2>
+                <a href="/Dashboard" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Back to Dashboard
+                </a>
+            </div>
+
+            @if (Model.Any())
+            {
+                <div class="card rounded-4">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Level</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Transaction ID</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var transaction in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex flex-column">
+                                                    <span>@transaction.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                                    <small class="text-muted">@transaction.CreatedAt.ToString("hh:mm tt")</small>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-graduation-cap text-primary me-2"></i>
+                                                    @transaction.Level.Name
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="fw-bold">$@transaction.Amount.ToString("F2")</span>
+                                                <small class="text-muted">@transaction.Currency.ToUpper()</small>
+                                            </td>
+                                            <td>
+                                                @switch (transaction.Status.ToLower())
+                                                {
+                                                    case "succeeded":
+                                                        <span class="badge bg-success">
+                                                            <i class="fas fa-check me-1"></i>Successful
+                                                        </span>
+                                                        break;
+                                                    case "pending":
+                                                        <span class="badge bg-warning">
+                                                            <i class="fas fa-clock me-1"></i>Pending
+                                                        </span>
+                                                        break;
+                                                    case "failed":
+                                                        <span class="badge bg-danger">
+                                                            <i class="fas fa-times me-1"></i>Failed
+                                                        </span>
+                                                        break;
+                                                    case "refunded":
+                                                        <span class="badge bg-info">
+                                                            <i class="fas fa-undo me-1"></i>Refunded
+                                                        </span>
+                                                        break;
+                                                    default:
+                                                        <span class="badge bg-secondary">@transaction.Status</span>
+                                                        break;
+                                                }
+                                            </td>
+                                            <td>
+                                                <code class="small">@transaction.TransactionId</code>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    @if (transaction.Status.ToLower() == "succeeded" &&
+                                                   transaction.CreatedAt > DateTime.UtcNow.AddDays(-30))
+                                                    {
+                                                        <button class="btn btn-sm btn-outline-danger"
+                                                                onclick="requestRefund(@transaction.Id)"
+                                                                title="Request Refund">
+                                                            <i class="fas fa-undo"></i>
+                                                        </button>
+                                                    }
+                                                    <button class="btn btn-sm btn-outline-secondary"
+                                                            onclick="downloadReceipt(@transaction.Id)"
+                                                            title="Download Receipt">
+                                                        <i class="fas fa-download"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card rounded-4">
+                    <div class="card-body text-center py-5">
+                        <div class="empty-state">
+                            <i class="fas fa-receipt fa-4x text-muted mb-3"></i>
+                            <h4>No Payment History</h4>
+                            <p class="text-muted">You haven't made any payments yet.</p>
+                            <a href="/Dashboard" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart me-2"></i>
+                                Browse Levels
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    function requestRefund(transactionId) {
+        const reason = prompt('Please provide a reason for the refund request:');
+        if (reason) {
+            fetch('/Payment/RequestRefund', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                },
+                body: JSON.stringify({
+                    transactionId: transactionId,
+                    reason: reason
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Refund request submitted successfully!');
+                } else {
+                    alert(data.message || 'Failed to submit refund request.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            });
+        }
+    }
+
+    function downloadReceipt(transactionId) {
+        window.open('/Payment/DownloadReceipt/' + transactionId, '_blank');
+    }
+</script>

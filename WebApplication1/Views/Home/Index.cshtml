@@ -1,0 +1,597 @@
+﻿@model IEnumerable<WebApplication1.Models.Level>
+
+@{
+    ViewData["Title"] = "Home Page";
+    int index = 0;
+}
+
+
+<!-- Hero Start -->
+<div id="index" class="container-fluid py-5 hero-header wow fadeIn" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-7 col-md-12">
+                <h1 class="mb-3 text-primary">We Care About Your Learning</h1>
+                <h1 class="mb-5 display-1 text-white">The Best way to learn arabic</h1>
+                <a href="levels.html" class="btn btn-primary px-4 py-3 px-md-5  me-4 btn-border-radius">Get Started</a>
+                <a href="levels.html" class="btn btn-primary px-4 py-3 px-md-5 btn-border-radius">Learn More</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero End -->
+<!-- About Start -->
+<div id="about" class="container-fluid py-5 about bg-light">
+    <div class="container py-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5 wow fadeIn" data-wow-delay="0.1s">
+                <div class="video border">
+                </div>
+            </div>
+            <div class="col-lg-7 wow fadeIn" data-wow-delay="0.3s">
+                <h4 class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">About Us</h4>
+                <h1 class="text-dark mb-4 display-5">Learn Arabic the Smart Way to Build a Bright Future</h1>
+                <p class="text-dark mb-4">
+                    Master the Arabic language with an interactive and structured approach designed for
+                    learners of all ages. Whether you're a beginner or looking to refine your skills, our platform offers
+                    engaging lessons, practical exercises, and real-world applications to help you achieve fluency with
+                    confidence.
+                </p>
+                <div class="row mb-4">
+                    <div class="col-lg-6">
+                        <h6 class="mb-3"><i class="fas fa-check-circle me-2"></i>Comprehensive Curriculum</h6>
+                        <h6 class="mb-3"><i class="fas fa-check-circle me-2 text-primary"></i>Interactive Exercises</h6>
+                        <h6 class="mb-3"><i class="fas fa-check-circle me-2 text-secondary"></i>Practical Application</h6>
+                    </div>
+                    <div class="col-lg-6">
+                        <h6 class="mb-3"><i class="fas fa-check-circle me-2"></i>Expert Instructors</h6>
+                        <h6 class="mb-3"><i class="fas fa-check-circle me-2 text-primary"></i>Friendly Environment</h6>
+                        <h6><i class="fas fa-check-circle me-2 text-secondary"></i>Flexible Learning</h6>
+                    </div>
+                </div>
+                <a href="" class="btn btn-primary px-5 py-3 btn-border-radius">More Details</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About End -->
+<!-- Service Start -->
+<div id="service" class="container-fluid service py-5">
+    <div class="container py-5">
+        <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+            <h4 class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">What We Do</h4>
+            <h1 class="mb-5 display-3">Thanks To Get Started With Our Platform</h1>
+        </div>
+
+        <div class="row g-5">
+
+            @foreach (var level in Model){
+                var delay = 0.1 + (index * 0.2);
+                index++;
+                <div class="col-md-6 col-lg-6 col-xl-3 wow fadeIn" data-wow-delay="@($"{delay:0.0}s")">
+                    <div class="text-center border-primary border bg-white service-item">
+                        <div class="service-content d-flex align-items-center justify-content-center p-4">
+                            <div class="service-content-inner">
+                                <div class="p-4"><i class="fas fa-book-open fa-6x text-primary"></i></div>
+                                <a href="#" class="h4">@level.Name</a>
+                                <p class="my-3">@level.Description</p>
+                                <a href="@Url.Action("Index", "Lesson", new { url = level.Url })" class="btn btn-primary text-white px-4 py-2 my-2 btn-border-radius">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            }
+        </div>
+
+    </div>
+</div>
+<!-- Service End -->
+<!-- Programs Start -->
+<div id="program" class="container-fluid program py-5">
+    <div class="container py-5">
+        <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 900px;">
+            <h4 class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">Our Programs</h4>
+            <h1 class="mb-5 display-3">Comprehensive Arabic Learning Programs for All</h1>
+        </div>
+        <div class="row g-5 justify-content-center">
+            <div class="col-md-6 col-lg-6 col-xl-4 wow fadeIn" data-wow-delay="0.1s">
+                <div class="program-item rounded">
+                    <div class="program-img position-relative">
+                        <div class="overflow-hidden img-border-radius">
+                            <img src="img/program1.jpg" class="img-fluid w-100" alt="Image">
+                        </div>
+                        <div class="px-4 py-2 bg-primary text-white program-rate">$49.99</div>
+                    </div>
+                    <div class="program-text bg-white px-4 pb-3">
+                        <div class="program-text-inner">
+                            <a href="#" class="h4">Arabic for Beginners</a>
+                            <p class="mt-3 mb-0">Start your Arabic journey with essential vocabulary, pronunciation, and sentence structure designed for new learners.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-column border-top border-primary bg-white px-4 py-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle me-2 text-danger"></i>
+                            <h6 class="mb-0">Comprehensive Curriculum</h6>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle me-2 text-success"></i>
+                            <h6 class="mb-0">Interactive Exercises</h6>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-times-circle me-2 text-danger"></i>
+                            <h6 class="mb-0">Practical Application</h6>
+                        </div>
+                    </div>
+
+
+
+                    <div class="d-flex justify-content-between px-4 py-2 bg-primary rounded-bottom">
+                        <small class="text-white"><i class="fas fa-users me-1"></i> 20 Students</small>
+                        <small class="text-white"><i class="fas fa-book me-1"></i> 12 Lessons</small>
+                        <small class="text-white"><i class="fas fa-clock me-1"></i> 50 Hours</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-6 col-xl-4 wow fadeIn" data-wow-delay="0.3s">
+                <div class="program-item rounded">
+                    <div class="program-img position-relative">
+                        <div class="overflow-hidden img-border-radius">
+                            <img src="img/program2.jpg" class="img-fluid w-100" alt="Image">
+                        </div>
+                        <div class="px-4 py-2 bg-primary text-white program-rate">$59.99</div>
+                    </div>
+                    <div class="program-text bg-white px-4 pb-3">
+                        <div class="program-text-inner">
+                            <a href="#" class="h4">Arabic Conversation</a>
+                            <p class="mt-3 mb-0">Improve your speaking skills with real-life dialogues, pronunciation exercises, and interactive speaking practice.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center border-top border-primary bg-white px-4 py-3">
+                        <h6 class="mb-3"><i class="fas fa-check-circle me-2 text-primary"></i>Comprehensive Curriculum</h6>
+                        <h6 class="mb-3"><i class="fas fa-check-circle me-2 text-primary"></i>Interactive Exercises</h6>
+                        <h6 class="mb-3"><i class="fas fa-check-circle me-2 text-secondary"></i>Practical Application</h6>
+                    </div>
+                    <div class="d-flex justify-content-between px-4 py-2 bg-primary rounded-bottom">
+                        <small class="text-white"><i class="fas fa-users me-1"></i> 25 Students</small>
+                        <small class="text-white"><i class="fas fa-book me-1"></i> 15 Lessons</small>
+                        <small class="text-white"><i class="fas fa-clock me-1"></i> 45 Hours</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-6 col-xl-4 wow fadeIn" data-wow-delay="0.5s">
+                <div class="program-item rounded">
+                    <div class="program-img position-relative">
+                        <div class="overflow-hidden img-border-radius">
+                            <img src="img/program3.jpg" class="img-fluid w-100" alt="Image">
+                        </div>
+                        <div class="px-4 py-2 bg-primary text-white program-rate">$69.99</div>
+                    </div>
+                    <div class="program-text bg-white px-4 pb-3">
+                        <div class="program-text-inner">
+                            <a href="#" class="h4">Quranic Arabic</a>
+                            <p class="mt-3 mb-0">Understand Quranic Arabic with lessons focused on classical grammar, vocabulary, and proper recitation.</p>
+                        </div>
+                    </div>
+                    <div class="program-teacher d-flex align-items-center border-top border-primary bg-white px-4 py-3">
+                        <img src="img/program3.jpg" class="img-fluid rounded-circle p-2 border border-primary bg-white" alt="Image" style="width: 70px; height: 70px;">
+                        <div class="ms-3">
+                            <h6 class="mb-0 text-primary">Omar Farouk</h6>
+                            <small>Quranic Scholar</small>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between px-4 py-2 bg-primary rounded-bottom">
+                        <small class="text-white"><i class="fas fa-users me-1"></i> 15 Students</small>
+                        <small class="text-white"><i class="fas fa-book me-1"></i> 10 Lessons</small>
+                        <small class="text-white"><i class="fas fa-clock me-1"></i> 40 Hours</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-inline-block text-center wow fadeIn" data-wow-delay="0.1s">
+                <a href="#" class="btn btn-primary px-5 py-3 text-white btn-border-radius">View All Programs</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Program End -->
+<!-- Team Start-->
+<div id="Team" class="container-fluid team py-5">
+    <div class="container py-5">
+        <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h4 class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">Our Team</h4>
+            <h1 class="mb-5 display-3">Meet With Our Expert Teacher</h1>
+        </div>
+        <div class="row g-5 justify-content-center">
+            <div class="col-md-6 col-lg-4 col-xl-3 wow fadeIn" data-wow-delay="0.1s">
+                <div class="team-item border border-primary img-border-radius overflow-hidden">
+                    <img src="img/team-1.jpg" class="img-fluid w-100" alt="">
+                    <div class="team-icon d-flex align-items-center justify-content-center">
+                        <a class="share btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fas fa-share-alt"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle" href=""><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="team-content text-center py-3">
+                        <h4 class="text-primary">Islam Ramadan</h4>
+                        <p class="text-muted mb-2">Arabic Teacher</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 col-xl-3 wow fadeIn" data-wow-delay="0.3s">
+                <div class="team-item border border-primary img-border-radius overflow-hidden">
+                    <img src="img/team-1.jpg" class="img-fluid w-100" alt="">
+                    <div class="team-icon d-flex align-items-center justify-content-center">
+                        <a class="share btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fas fa-share-alt"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle" href=""><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="team-content text-center py-3">
+                        <h4 class="text-primary">Islam Ramadan</h4>
+                        <p class="text-muted mb-2">Arabic Teacher</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 col-xl-3 wow fadeIn" data-wow-delay="0.5s">
+                <div class="team-item border border-primary img-border-radius overflow-hidden">
+                    <img src="img/team-3.jpg" class="img-fluid w-100" alt="">
+                    <div class="team-icon d-flex align-items-center justify-content-center">
+                        <a class="share btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fas fa-share-alt"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle" href=""><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="team-content text-center py-3">
+                        <h4 class="text-primary">Abdo</h4>
+                        <p class="text-muted mb-2">Arabic Teacher</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 col-xl-3 wow fadeIn" data-wow-delay="0.7s">
+                <div class="team-item border border-primary img-border-radius overflow-hidden">
+                    <img src="img/team-3.jpg" class="img-fluid w-100" alt="">
+                    <div class="team-icon d-flex align-items-center justify-content-center">
+                        <a class="share btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fas fa-share-alt"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle me-3" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="share-link btn btn-primary btn-md-square text-white rounded-circle" href=""><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="team-content text-center py-3">
+                        <h4 class="text-primary">Abdo</h4>
+                        <p class="text-muted mb-2">Arabic Teacher</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Team End-->
+<!-- Testimonial Start -->
+<div class="container-fluid testimonial py-5">
+    <div class="container py-5">
+        <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+            <h4 class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">
+                What Parents Say
+            </h4>
+            <h1 class="mb-5 display-3">Testimonials About Horof</h1>
+        </div>
+
+        <!-- Three Column Layout with Auto-Loop Animation -->
+        <div class="testimonials-container">
+            <div class="row g-4 testimonials-row">
+                <!-- Testimonial 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-item img-border-radius bg-light border border-primary p-4 testimonial-fade">
+                        <div class="p-4 position-relative">
+                            <i class="fa fa-quote-right fa-2x text-primary position-absolute" style="top: 15px; right: 15px;"></i>
+                            <div class="d-flex align-items-center">
+                                <div class="border border-primary bg-white rounded-circle">
+                                    <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-primary" style="width: 80px; height: 80px; border: 2px dotted var(--bs-primary);">
+                                        <i class="fas fa-user fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-4">
+                                    <h4 class="text-dark">Um Yaseen</h4>
+                                    <p class="m-0 pb-3">Mother of a student</p>
+                                    <div class="d-flex pe-5">
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-top border-primary mt-4 pt-3">
+                                <p class="mb-0">
+                                    "Horof has helped my son a lot in learning Arabic in a fun and interactive way! The teachers are amazing, and the content is perfect for kids."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-item img-border-radius bg-light border border-primary p-4 testimonial-fade">
+                        <div class="p-4 position-relative">
+                            <i class="fa fa-quote-right fa-2x text-primary position-absolute" style="top: 15px; right: 15px;"></i>
+                            <div class="d-flex align-items-center">
+                                <div class="border border-primary bg-white rounded-circle">
+                                    <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-primary" style="width: 80px; height: 80px; border: 2px dotted var(--bs-primary);">
+                                        <i class="fas fa-graduation-cap fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-4">
+                                    <h4 class="text-dark">Ahmed Al-Otaibi</h4>
+                                    <p class="m-0 pb-3">Student</p>
+                                    <div class="d-flex pe-5">
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star-half-alt text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-top border-primary mt-4 pt-3">
+                                <p class="mb-0">
+                                    "The lessons are really fun, and I love the interactive exercises and quizzes. I feel like I'm improving every day!"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-item img-border-radius bg-light border border-primary p-4 testimonial-fade">
+                        <div class="p-4 position-relative">
+                            <i class="fa fa-quote-right fa-2x text-primary position-absolute" style="top: 15px; right: 15px;"></i>
+                            <div class="d-flex align-items-center">
+                                <div class="border border-primary bg-white rounded-circle">
+                                    <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-primary" style="width: 80px; height: 80px; border: 2px dotted var(--bs-primary);">
+                                        <i class="fas fa-chalkboard-teacher fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-4">
+                                    <h4 class="text-dark">Dr. Layla Mohammed</h4>
+                                    <p class="m-0 pb-3">Arabic Language Teacher</p>
+                                    <div class="d-flex pe-5">
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-top border-primary mt-4 pt-3">
+                                <p class="mb-0">
+                                    "As a teacher, I see that this platform helps students a lot to understand Arabic in a simple and engaging way. The resources are excellent!"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate set for seamless loop -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-item img-border-radius bg-light border border-primary p-4 testimonial-fade">
+                        <div class="p-4 position-relative">
+                            <i class="fa fa-quote-right fa-2x text-primary position-absolute" style="top: 15px; right: 15px;"></i>
+                            <div class="d-flex align-items-center">
+                                <div class="border border-primary bg-white rounded-circle">
+                                    <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-primary" style="width: 80px; height: 80px; border: 2px dotted var(--bs-primary);">
+                                        <i class="fas fa-user fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-4">
+                                    <h4 class="text-dark">Um Yaseen</h4>
+                                    <p class="m-0 pb-3">Mother of a student</p>
+                                    <div class="d-flex pe-5">
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-top border-primary mt-4 pt-3">
+                                <p class="mb-0">
+                                    "Horof has helped my son a lot in learning Arabic in a fun and interactive way! The teachers are amazing, and the content is perfect for kids."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-item img-border-radius bg-light border border-primary p-4 testimonial-fade">
+                        <div class="p-4 position-relative">
+                            <i class="fa fa-quote-right fa-2x text-primary position-absolute" style="top: 15px; right: 15px;"></i>
+                            <div class="d-flex align-items-center">
+                                <div class="border border-primary bg-white rounded-circle">
+                                    <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-primary" style="width: 80px; height: 80px; border: 2px dotted var(--bs-primary);">
+                                        <i class="fas fa-graduation-cap fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-4">
+                                    <h4 class="text-dark">Ahmed Al-Otaibi</h4>
+                                    <p class="m-0 pb-3">Student</p>
+                                    <div class="d-flex pe-5">
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star-half-alt text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-top border-primary mt-4 pt-3">
+                                <p class="mb-0">
+                                    "The lessons are really fun, and I love the interactive exercises and quizzes. I feel like I'm improving every day!"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-item img-border-radius bg-light border border-primary p-4 testimonial-fade">
+                        <div class="p-4 position-relative">
+                            <i class="fa fa-quote-right fa-2x text-primary position-absolute" style="top: 15px; right: 15px;"></i>
+                            <div class="d-flex align-items-center">
+                                <div class="border border-primary bg-white rounded-circle">
+                                    <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-primary" style="width: 80px; height: 80px; border: 2px dotted var(--bs-primary);">
+                                        <i class="fas fa-chalkboard-teacher fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-4">
+                                    <h4 class="text-dark">Dr. Layla Mohammed</h4>
+                                    <p class="m-0 pb-3">Arabic Language Teacher</p>
+                                    <div class="d-flex pe-5">
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-top border-primary mt-4 pt-3">
+                                <p class="mb-0">
+                                    "As a teacher, I see that this platform helps students a lot to understand Arabic in a simple and engaging way. The resources are excellent!"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Minimal CSS for original design */
+    .img-border-radius {
+        border-radius: 15px;
+    }
+
+    .title-border-radius {
+        border-radius: 8px;
+    }
+
+    /* Auto-loop animation */
+    .testimonials-container {
+        overflow: hidden;
+        position: relative;
+    }
+
+    .testimonials-row {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 200%; /* Double width to accommodate duplicates */
+        animation: testimonialLoop 15s linear infinite;
+    }
+
+        .testimonials-row .col-lg-4 {
+            flex: 0 0 16.666667%; /* 1/6 of total width since we have 6 items in 200% width */
+            max-width: 16.666667%;
+        }
+
+    @@keyframes testimonialLoop {
+        0%
+
+    {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%); /* Move by half the width to show the loop */
+    }
+
+    }
+
+    /* Pause animation on hover */
+    .testimonials-container:hover .testimonials-row {
+        animation-play-state: paused;
+    }
+
+    /* Fade in effect for testimonials */
+    .testimonial-fade {
+        animation: fadeInUp 1s ease-out;
+    }
+
+    @@keyframes fadeInUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 992px) {
+        .testimonials-row .col-lg-4
+
+    {
+        flex: 0 0 33.333333%; /* Show 1.5 testimonials on tablet */
+        max-width: 33.333333%;
+    }
+
+    @@keyframes testimonialLoop {
+        0%
+
+    {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+    }
+    }
+
+    @@media (max-width: 768px) {
+        .testimonials-row
+
+    {
+        animation: testimonialLoopMobile 20s linear infinite;
+    }
+
+    .testimonials-row .col-lg-4 {
+        flex: 0 0 50%; /* Show 1 testimonial on mobile */
+        max-width: 50%;
+    }
+
+    @@keyframes testimonialLoopMobile {
+        0%
+
+    {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+    }
+    }
+</style>
+
+<!-- Testimonial End -->

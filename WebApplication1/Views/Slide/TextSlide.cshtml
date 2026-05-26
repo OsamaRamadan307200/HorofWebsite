@@ -1,0 +1,301 @@
+﻿@using WebApplication1.ViewModel
+@using WebApplication1.SlideTypes
+
+@model SlideModel
+
+@{
+    var pageModel = Model.SlideContent as TextSlide;
+    var CurrntProgress = Model.SlideContent?.CurrentProgress;
+
+}
+
+<head>
+    <style>
+        .question-card {
+            border-left: 4px solid var(--bs-primary);
+            transition: all 0.3s;
+        }
+
+        .rich-text-display {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+            .rich-text-display h1,
+            .rich-text-display h2,
+            .rich-text-display h3,
+            .rich-text-display h4,
+            .rich-text-display h5,
+            .rich-text-display h6 {
+                color: var(--bs-primary);
+                margin-top: 2rem;
+                margin-bottom: 1rem;
+                font-weight: 600;
+            }
+
+                .rich-text-display h1:first-child,
+                .rich-text-display h2:first-child,
+                .rich-text-display h3:first-child,
+                .rich-text-display h4:first-child,
+                .rich-text-display h5:first-child,
+                .rich-text-display h6:first-child {
+                    margin-top: 0;
+                }
+
+            .rich-text-display p {
+                margin-bottom: 1.25rem;
+                text-align: justify;
+            }
+
+            .rich-text-display ul,
+            .rich-text-display ol {
+                margin-bottom: 1.5rem;
+                padding-left: 2.5rem;
+            }
+
+            .rich-text-display li {
+                margin-bottom: 0.75rem;
+                padding-left: 0.5rem;
+            }
+
+            .rich-text-display ul li::marker {
+                color: var(--bs-primary);
+            }
+
+            .rich-text-display ol li::marker {
+                color: var(--bs-primary);
+                font-weight: bold;
+            }
+
+            .rich-text-display strong {
+                font-weight: 700;
+                color: var(--bs-dark);
+            }
+
+            .rich-text-display em {
+                font-style: italic;
+                color: var(--bs-secondary);
+            }
+
+            .rich-text-display u {
+                text-decoration: underline;
+                text-decoration-color: var(--bs-primary);
+            }
+
+            .rich-text-display a {
+                color: var(--bs-primary);
+                text-decoration: none;
+                border-bottom: 1px solid var(--bs-primary);
+                transition: all 0.2s;
+            }
+
+                .rich-text-display a:hover {
+                    background-color: var(--bs-primary);
+                    color: white;
+                    padding: 2px 4px;
+                    border-radius: 3px;
+                }
+
+            .rich-text-display blockquote {
+                border-left: 4px solid var(--bs-primary);
+                background-color: rgba(13, 110, 253, 0.1);
+                padding: 1rem 1.5rem;
+                margin: 1.5rem 0;
+                font-style: italic;
+            }
+
+        .content-metadata {
+            background-color: rgba(13, 110, 253, 0.1);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(13, 110, 253, 0.2);
+        }
+
+        .reading-time {
+            color: var(--bs-secondary);
+            font-size: 0.9rem;
+        }
+
+        .feedback-correct {
+            border-left: 4px solid var(--bs-success);
+        }
+
+        .feedback-incorrect {
+            border-left: 4px solid var(--bs-danger);
+        }
+
+        /* Typography improvements for better readability */
+        .rich-text-display {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+            .rich-text-display code {
+                background-color: #e9ecef;
+                padding: 2px 6px;
+                border-radius: 3px;
+                font-family: 'Courier New', monospace;
+                font-size: 0.9em;
+            }
+
+            .rich-text-display pre {
+                background-color: #f8f9fa;
+                border: 1px solid #dee2e6;
+                border-radius: 0.375rem;
+                padding: 1rem;
+                overflow-x: auto;
+                margin: 1rem 0;
+            }
+
+            .rich-text-display table {
+                width: 100%;
+                margin: 1.5rem 0;
+                border-collapse: collapse;
+            }
+
+                .rich-text-display table th,
+                .rich-text-display table td {
+                    border: 1px solid #dee2e6;
+                    padding: 0.75rem;
+                    text-align: left;
+                }
+
+                .rich-text-display table th {
+                    background-color: var(--bs-primary);
+                    color: white;
+                    font-weight: 600;
+                }
+
+                .rich-text-display table tr:nth-child(even) {
+                    background-color: #f8f9fa;
+                }
+
+            .rich-text-display .ql-align-right {
+                text-align: right;
+            }
+
+            .rich-text-display .ql-align-left {
+                text-align: left;
+            }
+
+            .rich-text-display .ql-align-center {
+                text-align: center;
+            }
+
+            .rich-text-display .ql-align-justify {
+                text-align: justify;
+            }
+    </style>
+</head>
+
+<body>
+    <!-- Question Content -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 wow fadeIn" data-wow-delay="0.3s">
+
+                    <div class="col-12 mb-2">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                                <li class="breadcrumb-item"><a href="/level/@Model.levelLink">@Model.LevelName</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">@Model.unitName</li>
+                                <li class="breadcrumb-item active" aria-current="page">@Model.lessonName</li>
+                            </ol>
+                        </nav>
+
+                    </div>
+
+                    @if (@CurrntProgress != null)
+                    {
+
+                        @await Html.PartialAsync("_ProgressCard", CurrntProgress)
+                        ;
+
+                    }
+
+                    <!-- Content Card -->
+                    <input type="hidden" id="SlideUrl" value="@Model.SlideUrl" />
+
+                    <div class="question-card card border-primary mb-4">
+                      
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">@Model.MaterTypeName</h5>
+                            <span class="badge bg-white text-primary">@Model.Point points</span>
+                        </div>
+
+                        <div class="card-body">
+                            <!-- Content Metadata -->
+                            <h4 class="mb-4 text-center">@Model.Name</h4>
+
+                            <!-- Rich Text Content Display -->
+                            <div class="rich-text-display" id="richTextContent">
+                               
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex justify-content-between pt-3 border-top">
+                                <button class="btn btn-outline-primary" onclick="previousContent()">
+                                    <i class="fas fa-arrow-left me-2"></i> Previous
+                                </button>
+                               
+                                <button class="btn btn-primary" onclick="nextContent()">
+                                    @if (Model.StatusOfNextSlide == 1)
+                                    {
+                                        <text>Back to Level Page <i class="fas fa-level-up-alt ms-2"></i></text>
+                                    }
+                                    else if (Model.StatusOfNextSlide == 2)
+                                    {
+                                        <text>Start Questions <i class="fas fa-arrow-right ms-2"></i></text>
+                                    }
+                                    else
+                                    {
+                                        <text>Keep Reading <i class="fas fa-check ms-2"></i></text>
+                                    }
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let contentRead = false;
+
+        // Function to load rich text content from server
+        function loadRichTextContent(htmlContent) {
+            document.getElementById('richTextContent').innerHTML = htmlContent;
+        }
+          
+        function nextContent() {
+            var nextUrl = '@Model.NextSlideUrl';
+            if (nextUrl && nextUrl.trim() !== '') {
+                window.location.href = nextUrl;
+            } else {
+                  alert("Next slide URL not available yet.");
+            }
+        }
+
+        function previousContent() {
+            window.location.href = "previous-content.html";
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+        @if (pageModel?.Name != null)
+        {
+            <text>
+                    const content = @Html.Raw(Json.Serialize(pageModel.Name));
+                    loadRichTextContent(content);
+            </text>
+        }
+      });
+    </script>
+</body>
